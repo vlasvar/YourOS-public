@@ -1,0 +1,95 @@
+/* Quick Add sheet: the 2 × 3 tile grid and the "back to tiles" link. */
+
+.body {
+  display: grid;
+  gap: 12px;
+  padding-bottom: 4px;
+}
+
+.tiles {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.tile {
+  all: unset;
+  box-sizing: border-box;
+  cursor: pointer;
+  width: 100%;
+  min-height: 112px;
+  display: grid;
+  align-content: start;
+  gap: 4px;
+  padding: 14px;
+  border-radius: 18px;
+  border: 1px solid var(--edge);
+  background: color-mix(in srgb, var(--tile) 12%, color-mix(in srgb, var(--fg) 4%, transparent));
+  color: var(--fg);
+}
+
+.tile:hover {
+  background: color-mix(in srgb, var(--tile) 20%, color-mix(in srgb, var(--fg) 4%, transparent));
+}
+
+.tile:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
+}
+
+.tileIcon {
+  width: 36px;
+  height: 36px;
+  margin-bottom: 6px;
+  border-radius: 10px;
+  display: grid;
+  place-items: center;
+  color: #fff;
+  background: var(--tile);
+}
+
+.tileIcon svg {
+  width: 20px;
+  height: 20px;
+}
+
+.tileLabel {
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 1.2;
+}
+
+.tileHint {
+  font-size: 13px;
+  color: var(--fg-2);
+}
+
+.back {
+  all: unset;
+  box-sizing: border-box;
+  cursor: pointer;
+  justify-self: start;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  min-height: 44px;
+  padding: 0 6px;
+  margin-left: -6px;
+  border-radius: 8px;
+  color: var(--c-day);
+  font-size: 16px;
+  font-weight: 600;
+}
+
+.back span {
+  font-size: 22px;
+  line-height: 1;
+}
+
+.back:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
+}

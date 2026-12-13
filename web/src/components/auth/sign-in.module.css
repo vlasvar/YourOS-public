@@ -1,0 +1,135 @@
+/* Sign-in in the glass language: page colour, the hero glow, one glass card. */
+.page {
+  position: relative;
+  isolation: isolate;
+  min-height: 100dvh;
+  display: grid;
+  place-items: center;
+  padding: max(24px, env(safe-area-inset-top, 0px)) 16px max(24px, env(safe-area-inset-bottom, 0px));
+  background: var(--bg);
+  color: var(--fg);
+  font-family: var(--sys);
+  overflow: hidden;
+}
+
+.glow {
+  position: absolute;
+  inset: 0 0 auto 0;
+  height: 460px;
+  z-index: -1;
+  pointer-events: none;
+  background:
+    radial-gradient(70% 90% at 15% 0%, var(--glow-magenta) 0%, transparent 70%),
+    radial-gradient(70% 100% at 90% 0%, var(--glow-indigo) 0%, transparent 72%),
+    linear-gradient(to bottom, var(--glow-violet) 0%, color-mix(in srgb, var(--glow-violet) 0%, var(--bg)) 100%);
+}
+
+.card {
+  width: min(420px, 100%);
+  padding: 28px 24px 22px;
+  display: grid;
+  gap: 14px;
+  justify-items: center;
+  text-align: center;
+}
+
+.mark {
+  width: 72px;
+  height: 72px;
+  border-radius: 18px;
+  box-shadow: 0 6px 24px rgba(0, 0, 0, 0.3);
+}
+
+.title {
+  margin: 4px 0 0;
+  font-size: 30px;
+  font-weight: 800;
+  letter-spacing: 0.01em;
+}
+
+.lead {
+  margin: 0;
+  color: var(--fg-2);
+  font-size: 15px;
+  line-height: 1.5;
+}
+
+.button {
+  all: unset;
+  box-sizing: border-box;
+  cursor: pointer;
+  width: 100%;
+  min-height: 50px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  margin-top: 6px;
+  border-radius: 14px;
+  background: var(--panel);
+  border: 1px solid var(--edge);
+  color: var(--fg);
+  font-size: 17px;
+  font-weight: 600;
+}
+
+.button:hover {
+  background: color-mix(in srgb, var(--panel) 90%, var(--fg));
+}
+
+.button:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
+}
+
+.button[disabled] {
+  opacity: 0.6;
+  cursor: progress;
+}
+
+.alert {
+  width: 100%;
+  box-sizing: border-box;
+  display: flex;
+  gap: 10px;
+  padding: 12px;
+  border-radius: 14px;
+  text-align: left;
+  font-size: 14px;
+  color: var(--bad);
+  background: color-mix(in srgb, var(--bad) 12%, transparent);
+}
+
+.alert svg {
+  flex: none;
+  width: 20px;
+  height: 20px;
+}
+
+.alert p {
+  margin: 0;
+}
+
+.alert span {
+  display: block;
+  margin-top: 4px;
+  color: var(--fg-2);
+}
+
+.note {
+  display: flex;
+  align-items: flex-start;
+  gap: 6px;
+  margin: 2px 0 0;
+  color: var(--fg-2);
+  font-size: 12px;
+  line-height: 1.45;
+  text-align: left;
+}
+
+.note svg {
+  flex: none;
+  width: 14px;
+  height: 14px;
+  margin-top: 1px;
+}

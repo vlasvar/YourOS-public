@@ -1,0 +1,196 @@
+/* /browse/documents — local styles on top of the glass system. Recheck, footer and
+   drive link mirror components/summary/summary.module.css so both read the same. */
+
+.recheck {
+  all: unset;
+  box-sizing: border-box;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  margin-top: 10px;
+  padding: 5px 12px;
+  border-radius: 999px;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--c-doc);
+  background: color-mix(in srgb, var(--c-doc) 16%, transparent);
+}
+
+.recheck:hover {
+  background: color-mix(in srgb, var(--c-doc) 24%, transparent);
+}
+
+.recheck:focus-visible {
+  outline: 2px solid var(--c-doc);
+  outline-offset: 2px;
+}
+
+.recheck[disabled] {
+  opacity: 0.55;
+  cursor: progress;
+}
+
+@media (pointer: coarse) {
+  .recheck {
+    position: relative;
+  }
+  .recheck::after {
+    content: "";
+    position: absolute;
+    inset: -8px -2px;
+  }
+}
+
+.evidence {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 6px;
+}
+
+.cardTitle {
+  margin: 0;
+  font-size: 18px;
+  font-weight: 600;
+  color: var(--c-doc);
+}
+
+.small {
+  margin: 8px 0 0;
+  color: var(--fg-2);
+  font-size: 13px;
+  line-height: 1.45;
+}
+
+.sectionNote {
+  margin: -6px 4px 0;
+  color: var(--fg-2);
+  font-size: 14px;
+  line-height: 1.45;
+}
+
+/* ---------- Dots ---------- */
+.dots {
+  display: flex;
+  flex-wrap: nowrap;
+  justify-content: space-between;
+  gap: 2px;
+  margin: 14px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.dots li {
+  flex: 1 1 0;
+  min-width: 0;
+  display: grid;
+  place-items: center;
+  height: 22px;
+  border-radius: 6px;
+}
+
+.dots li[data-today] {
+  background: var(--fill-1);
+}
+
+.dot {
+  box-sizing: border-box;
+  display: inline-block;
+  flex: none;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+}
+
+.dot[data-state="received"] {
+  background: var(--c-doc);
+}
+
+/* Missing: hollow red ring with a slash (shape, not only colour). */
+.dot[data-state="missing"] {
+  border: 2px solid var(--bad);
+  background: linear-gradient(135deg, transparent 42%, var(--bad) 42%, var(--bad) 58%, transparent 58%);
+}
+
+/* Pending: dashed grey ring. */
+.dot[data-state="pending"] {
+  border: 2px dashed var(--fg-2);
+}
+
+/* Unknown: small grey dot. */
+.dot[data-state="unknown"] {
+  width: 6px;
+  height: 6px;
+  background: var(--bar-quiet);
+}
+
+@media (max-width: 420px) {
+  .dot {
+    width: 10px;
+    height: 10px;
+  }
+}
+
+.dotAxis {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 4px;
+  color: var(--fg-2);
+  font-size: 11px;
+  font-variant-numeric: tabular-nums;
+}
+
+.legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 16px;
+  margin: 10px 0 0;
+  padding: 0;
+  list-style: none;
+  color: var(--fg-2);
+  font-size: 13px;
+}
+
+.legend li {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.fileName {
+  overflow-wrap: anywhere;
+  word-break: break-word;
+}
+
+/* ---------- Footer ---------- */
+.footer {
+  display: grid;
+  gap: 10px;
+  margin-top: 6px;
+  padding-inline: 4px;
+  color: var(--fg-2);
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+.driveLink {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  color: var(--c-doc);
+  font-size: 15px;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.driveLink:focus-visible {
+  outline: 2px solid var(--c-doc);
+  outline-offset: 2px;
+  border-radius: 8px;
+}
+
+.driveLink svg {
+  width: 18px;
+  height: 18px;
+}

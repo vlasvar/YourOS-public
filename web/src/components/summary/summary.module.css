@@ -1,0 +1,614 @@
+/* Σύνοψη-only pieces. Values follow docs/reference/health-glass-artifact.html. */
+
+.recheck {
+  all: unset;
+  box-sizing: border-box;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  margin-top: 10px;
+  padding: 5px 12px;
+  border-radius: 999px;
+  font-size: 13px;
+  font-weight: 600;
+  white-space: nowrap;
+  color: var(--c-doc);
+  background: color-mix(in srgb, var(--c-doc) 16%, transparent);
+}
+
+.recheck:hover {
+  background: color-mix(in srgb, var(--c-doc) 24%, transparent);
+}
+
+.recheck:focus-visible {
+  outline: 2px solid var(--c-doc);
+  outline-offset: 2px;
+}
+
+.recheck[disabled] {
+  opacity: 0.55;
+  cursor: progress;
+}
+
+@media (pointer: coarse) {
+  .recheck {
+    position: relative;
+  }
+  .recheck::after {
+    content: "";
+    position: absolute;
+    inset: -8px -2px;
+  }
+}
+
+.evidence {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 6px;
+}
+
+/* ---------- Έξοδα card: selected day ---------- */
+.day {
+  margin-top: 12px;
+  border-top: 1px solid var(--edge);
+  padding-top: 12px;
+}
+
+.dayHead {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.dayHead h3 {
+  margin: 0;
+  font-size: 17px;
+  font-weight: 600;
+}
+
+.dayTotal {
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.txlist {
+  list-style: none;
+  margin: 6px 0 0;
+  padding: 0;
+  display: grid;
+}
+
+.txlist li {
+  display: grid;
+  grid-template-columns: 32px minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 0;
+  border-bottom: 1px solid var(--edge);
+}
+
+.txlist li:last-child {
+  border-bottom: 0;
+}
+
+.txDot {
+  width: 32px;
+  height: 32px;
+  border-radius: 9px;
+  display: grid;
+  place-items: center;
+  color: #fff;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.txWhat {
+  min-width: 0;
+}
+
+.txWhat b {
+  display: block;
+  font-weight: 600;
+  font-size: 15px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.txWhat span {
+  display: block;
+  color: var(--fg-2);
+  font-size: 12px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.txAmt {
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.txIn {
+  color: var(--c-in);
+}
+
+.txlist li.none {
+  grid-template-columns: 1fr;
+  color: var(--fg-2);
+  font-size: 14px;
+}
+
+/* ---------- Pay / income lists ---------- */
+.tick {
+  all: unset;
+  box-sizing: border-box;
+  cursor: pointer;
+  width: 44px;
+  height: 44px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+}
+
+.tick > span {
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  border: 2px solid color-mix(in srgb, var(--fg) 28%, transparent);
+  color: transparent;
+  transition: border-color 160ms ease-out, background 160ms ease-out;
+}
+
+.tick:hover > span {
+  border-color: var(--c-cash);
+}
+
+.tick:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: -2px;
+}
+
+.tick[aria-pressed="true"] > span {
+  border-color: var(--c-cash);
+  background: var(--c-cash);
+  color: #fff;
+}
+
+.tick[disabled] {
+  cursor: default;
+}
+
+.tick svg {
+  width: 16px;
+  height: 16px;
+}
+
+.done {
+  opacity: 0.6;
+}
+
+.done .strike {
+  text-decoration: line-through;
+}
+
+.listFoot {
+  all: unset;
+  box-sizing: border-box;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  width: 100%;
+  min-height: 52px;
+  padding: 12px 20px;
+  border-top: 1px solid var(--edge);
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--c-cash);
+}
+
+.listFoot:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: -2px;
+  border-radius: 14px;
+}
+
+.listFoot span:last-child {
+  color: var(--fg-2);
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+}
+
+.listNote {
+  margin: 0;
+  padding: 12px 20px 16px;
+  border-top: 1px solid var(--edge);
+  color: var(--fg-2);
+  font-size: 13px;
+  line-height: 1.45;
+}
+
+.sectionNote {
+  margin: -6px 4px 0;
+  color: var(--fg-2);
+  font-size: 14px;
+  line-height: 1.45;
+}
+
+.badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 10px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--c-bills);
+  background: color-mix(in srgb, var(--c-bills) 18%, transparent);
+  white-space: nowrap;
+}
+
+.allDone {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 18px 20px;
+  color: var(--c-cash);
+  font-weight: 600;
+}
+
+.allDone svg {
+  width: 20px;
+  height: 20px;
+}
+
+.alert {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 16px;
+  border-radius: 14px;
+  color: var(--bad);
+  background: color-mix(in srgb, var(--bad) 12%, transparent);
+  font-size: 14px;
+}
+
+/* ---------- Confirm sheet ---------- */
+.confirmBody {
+  display: grid;
+  gap: 12px;
+  padding-top: 4px;
+}
+
+.confirmBody p {
+  margin: 0;
+  color: var(--fg-2);
+  font-size: 14px;
+  line-height: 1.45;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.primary,
+.secondary {
+  all: unset;
+  box-sizing: border-box;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: 1 1 160px;
+  min-height: 48px;
+  padding: 10px 18px;
+  border-radius: 999px;
+  font-size: 16px;
+  font-weight: 600;
+}
+
+.primary {
+  color: #fff;
+  background: var(--c-cash);
+}
+
+.secondary {
+  color: var(--fg);
+  background: var(--fill-1);
+}
+
+.primary:focus-visible,
+.secondary:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
+}
+
+.primary[disabled] {
+  opacity: 0.6;
+  cursor: progress;
+}
+
+/* ---------- Επίπεδο 2 ---------- */
+.l2Row {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: 14px;
+}
+
+.l2Value {
+  font-size: 30px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  font-variant-numeric: tabular-nums;
+}
+
+.l2Target {
+  color: var(--fg-2);
+  font-size: 14px;
+  white-space: nowrap;
+}
+
+.progress {
+  height: 10px;
+  margin-top: 10px;
+  border-radius: 6px;
+  overflow: hidden;
+  background: color-mix(in srgb, var(--c-goal) 18%, transparent);
+}
+
+.progress > div {
+  height: 100%;
+  border-radius: 6px;
+  background: var(--c-goal);
+}
+
+.small {
+  margin: 8px 0 0;
+  color: var(--fg-2);
+  font-size: 13px;
+  line-height: 1.45;
+}
+
+/* ---------- Footer ---------- */
+.footer {
+  display: grid;
+  gap: 10px;
+  margin-top: 6px;
+  padding-inline: 4px;
+  color: var(--fg-2);
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+.footer details p {
+  margin: 6px 0 0;
+  white-space: pre-wrap;
+}
+
+.footer summary {
+  cursor: pointer;
+}
+
+.footer p {
+  margin: 0;
+}
+
+.driveLink {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  color: var(--c-doc);
+  font-size: 15px;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.driveLink:focus-visible {
+  outline: 2px solid var(--c-doc);
+  outline-offset: 2px;
+  border-radius: 8px;
+}
+
+.driveLink svg {
+  width: 18px;
+  height: 18px;
+}
+
+/* "Όλες οι υποχρεώσεις" at the end of the next-cycle sheet. */
+.allLink {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  margin-top: 8px;
+  padding: 0 4px;
+  border-radius: 8px;
+  color: var(--c-day);
+  font-size: 15px;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.allLink:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
+}
+
+/* ---------- Pins bar (hint + Επεξεργασία) on the glow, and the pins editor ---------- */
+.pinsBar {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 12px;
+  margin: 0 4px;
+  font-size: 14px;
+  color: rgba(255, 255, 255, 0.72);
+}
+
+.pinsEdit {
+  all: unset;
+  box-sizing: border-box;
+  cursor: pointer;
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+  padding: 0 6px;
+  border-radius: 8px;
+  color: #fff;
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.pinsEdit:focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: 2px;
+}
+
+.pinEdit {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  border-radius: 16px;
+  border: 1px solid var(--edge);
+  background: color-mix(in srgb, var(--fg) 5%, transparent);
+  overflow: hidden;
+}
+
+.pinEdit li {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  min-height: 52px;
+  padding: 0 10px 0 16px;
+}
+
+.pinEdit li + li {
+  border-top: 1px solid var(--edge);
+}
+
+.pinEditLabel {
+  flex: 1;
+  min-width: 0;
+  font-size: 16px;
+}
+
+.pinMove {
+  all: unset;
+  box-sizing: border-box;
+  cursor: pointer;
+  width: 44px;
+  height: 44px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  color: var(--c-day);
+}
+
+.pinMove[disabled] {
+  color: color-mix(in srgb, var(--fg) 25%, transparent);
+  cursor: default;
+}
+
+.pinMove svg {
+  width: 18px;
+  height: 18px;
+}
+
+.pinMove:focus-visible,
+.pinReset:focus-visible,
+.pinSwitch:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
+}
+
+.pinSwitch {
+  appearance: none;
+  -webkit-appearance: none;
+  position: relative;
+  flex: none;
+  width: 51px;
+  height: 31px;
+  margin-left: 6px;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--fg) 16%, transparent);
+  cursor: pointer;
+}
+
+.pinSwitch::after {
+  content: "";
+  position: absolute;
+  top: 2px;
+  left: 2px;
+  width: 27px;
+  height: 27px;
+  border-radius: 50%;
+  background: #fff;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.25);
+  transition: transform 160ms ease;
+}
+
+.pinSwitch:checked {
+  background: var(--c-cash);
+}
+
+.pinSwitch:checked::after {
+  transform: translateX(20px);
+}
+
+.pinReset {
+  all: unset;
+  box-sizing: border-box;
+  cursor: pointer;
+  margin-top: 12px;
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+  padding: 0 4px;
+  border-radius: 8px;
+  color: var(--c-day);
+  font-size: 15px;
+  font-weight: 600;
+}
+
+/* Editable paid amount in the "Πλήρωσα" sheet (mirrors obligations .field). */
+.amountField {
+  display: grid;
+  gap: 6px;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.amountField input {
+  box-sizing: border-box;
+  width: 100%;
+  min-height: 48px;
+  padding: 10px 14px;
+  border-radius: 14px;
+  border: 1px solid var(--edge);
+  background: var(--fill-1);
+  color: var(--fg);
+  font: inherit;
+  font-weight: 500;
+}
+
+.amountField input:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
+}
+
+.amountHint {
+  color: var(--fg-2);
+  font-size: 13px;
+  font-weight: 500;
+}

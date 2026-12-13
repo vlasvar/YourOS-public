@@ -1,0 +1,359 @@
+/* Περιήγηση: page header, record sheet, small local pieces. Tokens come from globals.css. */
+
+.page {
+  display: grid;
+  gap: 14px;
+  min-width: 0;
+}
+
+.link:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
+}
+
+.note {
+  margin: 0 4px;
+  color: var(--fg-2);
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+.noteCard {
+  margin: 0;
+  color: var(--fg-2);
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+.sub {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 2px 6px;
+  white-space: normal;
+}
+
+.link {
+  color: var(--c-day);
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+
+/* ---------- Record sheet ---------- */
+.fields {
+  display: grid;
+  gap: 0;
+  margin: 0;
+}
+
+.field {
+  display: grid;
+  grid-template-columns: minmax(0, 40%) minmax(0, 1fr);
+  gap: 12px;
+  padding: 11px 0;
+  border-bottom: 1px solid var(--edge);
+  min-width: 0;
+}
+
+/* Phones: label above value, so long values get the full width. */
+@media (max-width: 520px) {
+  .field {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 2px;
+  }
+
+  .field dd {
+    text-align: left;
+  }
+}
+
+.field:last-child {
+  border-bottom: 0;
+}
+
+/* Columns layout: label 40% left, value 60% right at every width; values wrap, never clip. */
+.fieldsColumns .field {
+  grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+  gap: 12px;
+}
+
+.fieldsColumns .field dd {
+  text-align: left;
+}
+
+.field dt {
+  color: var(--fg-2);
+  overflow-wrap: anywhere;
+  font-size: 14px;
+}
+
+.field dd {
+  margin: 0;
+  font-size: 15px;
+  font-weight: 500;
+  text-align: right;
+  min-width: 0;
+  overflow-wrap: anywhere;
+  word-break: break-word;
+  white-space: pre-wrap;
+}
+
+.sheetActions {
+  display: grid;
+  gap: 10px;
+  margin-top: 14px;
+  padding-top: 14px;
+  border-top: 1px solid var(--edge);
+  justify-items: start;
+}
+
+.sheetChips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 8px;
+  margin: 0 0 8px;
+}
+
+/* ---------- Evidence dots ---------- */
+.dots {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px 18px;
+  padding: 4px 0 0;
+  margin: 0;
+  list-style: none;
+}
+
+.dots li {
+  display: grid;
+  justify-items: center;
+  gap: 4px;
+  min-width: 44px;
+  font-size: 12px;
+  color: var(--fg-2);
+}
+
+.dot {
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: var(--c-cash);
+}
+
+.dotEstimate {
+  background: var(--c-bills);
+}
+
+.dotStale {
+  background: transparent;
+  border: 3px solid var(--bad);
+}
+
+.cardTitle {
+  margin: 0 0 6px;
+  font-size: 18px;
+  font-weight: 600;
+}
+
+.big {
+  font-size: 30px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  font-variant-numeric: tabular-nums;
+}
+
+.footer {
+  display: grid;
+  gap: 10px;
+  margin: 6px 4px 0;
+  color: var(--fg-2);
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+.progress {
+  height: 10px;
+  margin-top: 10px;
+  border-radius: 6px;
+  overflow: hidden;
+  background: color-mix(in srgb, var(--c-goal) 18%, transparent);
+}
+
+.progress > div {
+  height: 100%;
+  border-radius: 6px;
+  background: var(--c-goal);
+}
+
+/* ---------- Edit inside the record sheet (one sheet: details ↔ edit) ---------- */
+.editBody {
+  display: grid;
+  gap: 10px;
+}
+
+.backButton,
+.editButton {
+  all: unset;
+  box-sizing: border-box;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 44px;
+  border-radius: 999px;
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--c-day);
+}
+
+.backButton {
+  justify-self: start;
+  padding: 0 6px;
+  margin-left: -6px;
+  font-size: 16px;
+}
+
+.backButton span {
+  font-size: 22px;
+  line-height: 1;
+}
+
+.editButton {
+  padding: 0 16px;
+  background: var(--fill-1);
+}
+
+.backButton:focus-visible,
+.editButton:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
+}
+
+/* ---------- reference wallet section (inside the "Reference wallet" sheet) ---------- */
+.referenceWallet {
+  display: grid;
+  gap: 10px;
+  margin-top: 16px;
+  padding-top: 14px;
+  border-top: 1px solid var(--edge);
+  min-width: 0;
+}
+
+.referenceWalletTitle {
+  margin: 0;
+  font-size: 17px;
+  font-weight: 700;
+}
+
+.referenceWalletSub {
+  margin: 10px 0 2px;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--fg-2);
+}
+
+.referenceWalletNote {
+  margin: 0;
+  font-size: 13px;
+  line-height: 1.45;
+  color: var(--fg-2);
+}
+
+.referenceWalletMonths,
+.referenceWalletCats,
+.referenceWalletPayments {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  min-width: 0;
+}
+
+.referenceWalletMonth {
+  display: flex;
+  width: 100%;
+  min-height: 44px;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 8px 12px;
+  border: 0;
+  border-radius: var(--rad-row);
+  background: transparent;
+  color: var(--fg);
+  font: inherit;
+  font-size: 15px;
+  text-align: left;
+  cursor: pointer;
+}
+
+.referenceWalletMonth[aria-pressed="true"] {
+  background: color-mix(in srgb, var(--c-count) 16%, transparent);
+  font-weight: 600;
+}
+
+.referenceWalletMonth:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
+}
+
+.referenceWalletUntil {
+  color: var(--fg-2);
+  font-weight: 400;
+}
+
+.referenceWalletAmount {
+  font-variant-numeric: tabular-nums;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.referenceWalletCat {
+  display: grid;
+  grid-template-columns: minmax(0, 9em) minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 10px;
+  padding: 6px 0;
+}
+
+.referenceWalletCatName {
+  overflow-wrap: anywhere;
+}
+
+.referenceWalletBarTrack {
+  height: 8px;
+  border-radius: 999px;
+  background: var(--fill-1);
+  overflow: hidden;
+}
+
+.referenceWalletBar {
+  display: block;
+  height: 100%;
+  border-radius: 999px;
+  background: var(--c-count);
+}
+
+.referenceWalletPayment {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  gap: 12px;
+  padding: 9px 0;
+  border-bottom: 1px solid var(--edge);
+  font-size: 15px;
+}
+
+.referenceWalletPayment:last-child {
+  border-bottom: 0;
+}
+
+.referenceWalletDate {
+  color: var(--fg-2);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.referenceWalletMerchant {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}

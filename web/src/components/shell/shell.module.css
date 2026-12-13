@@ -1,0 +1,42 @@
+.account {
+  display: grid;
+  gap: 10px;
+  justify-items: start;
+}
+
+.account > [role="group"] {
+  justify-self: stretch;
+}
+
+.accountName {
+  margin: 0;
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--fg);
+}
+
+.signOut {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 0 4px;
+  border-radius: 10px;
+  color: var(--fg-2);
+  font-size: 15px;
+  text-decoration: none;
+}
+
+.signOut:hover {
+  color: var(--fg);
+}
+
+.signOut:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
+}
+
+.signOut svg {
+  width: 18px;
+  height: 18px;
+}

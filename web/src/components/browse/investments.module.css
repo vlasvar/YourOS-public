@@ -1,0 +1,92 @@
+/* Επενδύσεις: gain text, position row amount and the log table in the sheet. */
+.gain {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+.gain svg {
+  width: 14px;
+  height: 14px;
+  flex: none;
+}
+
+.gainUp {
+  color: var(--ok);
+}
+
+.gainDown {
+  color: var(--bad);
+}
+
+.gainFlat {
+  color: var(--fg-2);
+}
+
+.rowAmount {
+  display: grid;
+  justify-items: end;
+  gap: 2px;
+  text-align: right;
+}
+
+.rowGain {
+  font-size: 13px;
+}
+
+.glyph {
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 0;
+}
+
+.logTitle {
+  margin: 16px 0 6px;
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.logWrap {
+  overflow-x: auto;
+}
+
+.log {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13px;
+  font-variant-numeric: tabular-nums;
+}
+
+.log th,
+.log td {
+  padding: 7px 6px;
+  border-bottom: 1px solid var(--edge);
+  text-align: right;
+  white-space: nowrap;
+}
+
+.log th:first-child,
+.log td:first-child {
+  text-align: left;
+}
+
+.log th {
+  color: var(--fg-2);
+  font-weight: 600;
+}
+
+.gapNote {
+  margin: 8px 0 0;
+  color: var(--fg-2);
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+.pillsLabel {
+  margin: 12px 0 6px;
+  color: var(--fg-2);
+  font-size: 14px;
+  font-weight: 600;
+}

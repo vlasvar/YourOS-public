@@ -1,0 +1,336 @@
+/* Κινήσεις-only pieces. Values follow docs/reference/health-glass-artifact.html
+   and match the Σύνοψη screen (summary.module.css). */
+
+.metricRow {
+  display: flex;
+  justify-content: center;
+  margin-top: 8px;
+}
+
+/* ---------- Pills under the chart ---------- */
+.pillsLabel {
+  margin: 12px 0 0;
+  padding-top: 12px;
+  border-top: 1px solid var(--edge);
+  font-size: 17px;
+  font-weight: 600;
+}
+
+.pillsNote {
+  margin: 6px 0 0;
+  color: var(--fg-2);
+  font-size: 13px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* ---------- Transaction rows (artifact .txlist, as buttons) ---------- */
+.dayTitle {
+  margin: 0;
+  font-size: 17px;
+  font-weight: 600;
+}
+
+.filterNote {
+  margin: 4px 0 0;
+  color: var(--fg-2);
+  font-size: 13px;
+}
+
+.txlist {
+  list-style: none;
+  margin: 6px 0 0;
+  padding: 0;
+  display: grid;
+}
+
+.txlist > li {
+  border-bottom: 1px solid var(--edge);
+}
+
+.txlist > li:last-child {
+  border-bottom: 0;
+}
+
+.tx {
+  all: unset;
+  box-sizing: border-box;
+  cursor: pointer;
+  width: 100%;
+  min-height: 52px;
+  display: grid;
+  grid-template-columns: 32px minmax(0, 1fr) auto 10px;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 4px;
+  border-radius: 12px;
+}
+
+.tx:hover {
+  background: color-mix(in srgb, var(--fg) 4%, transparent);
+}
+
+.tx:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: -2px;
+}
+
+.txDot {
+  width: 32px;
+  height: 32px;
+  border-radius: 9px;
+  display: grid;
+  place-items: center;
+  color: #fff;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.txWhat {
+  min-width: 0;
+}
+
+.txWhat b {
+  display: block;
+  font-weight: 600;
+  font-size: 15px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.txMeta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 2px 6px;
+  color: var(--fg-2);
+  font-size: 12px;
+  min-width: 0;
+}
+
+.txMeta > span:first-child {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  max-width: 100%;
+}
+
+.txAmt {
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.txIn {
+  color: var(--c-in);
+}
+
+.txChev {
+  color: color-mix(in srgb, var(--fg) 30%, transparent);
+  font-size: 18px;
+}
+
+.none {
+  margin: 0;
+  padding: 10px 0;
+  color: var(--fg-2);
+  font-size: 14px;
+  list-style: none;
+}
+
+/* ---------- Κατηγορίες (artifact .hlrow bars) ---------- */
+.cats {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 4px;
+}
+
+.cat {
+  all: unset;
+  box-sizing: border-box;
+  cursor: pointer;
+  width: 100%;
+  min-height: 44px;
+  display: grid;
+  gap: 6px;
+  padding: 8px 6px;
+  border-radius: 12px;
+}
+
+.cat:hover {
+  background: color-mix(in srgb, var(--fg) 4%, transparent);
+}
+
+.cat:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: -2px;
+}
+
+.cat[aria-pressed="true"] {
+  background: color-mix(in srgb, var(--fg) 8%, transparent);
+}
+
+.cat[data-dim] {
+  opacity: 0.5;
+}
+
+.catHead {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  min-width: 0;
+}
+
+.catName {
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.catValue {
+  font-size: 18px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+  text-align: right;
+}
+
+.catValue small {
+  display: block;
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--fg-2);
+}
+
+.catTrack {
+  display: block;
+  height: 10px;
+  border-radius: 6px;
+  background: color-mix(in srgb, var(--fg) 8%, transparent);
+  overflow: hidden;
+}
+
+.catBar {
+  display: block;
+  height: 100%;
+  border-radius: 6px;
+}
+
+.footnote {
+  margin: 12px 0 0;
+  color: var(--fg-2);
+  font-size: 12px;
+  line-height: 1.45;
+}
+
+/* ---------- Search and filters ---------- */
+.filters {
+  display: grid;
+  gap: 10px;
+}
+
+.selects {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 10px;
+}
+
+.input {
+  box-sizing: border-box;
+  width: 100%;
+  min-width: 0;
+  min-height: 44px;
+  padding: 10px 12px;
+  border-radius: 12px;
+  border: 1px solid var(--edge);
+  background: color-mix(in srgb, var(--fg) 6%, transparent);
+  color: var(--fg);
+  font: inherit;
+  font-size: 16px;
+}
+
+.input:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 1px;
+}
+
+.input option {
+  color: #1c1c1e;
+  background: #fff;
+}
+
+.chipButton {
+  all: unset;
+  box-sizing: border-box;
+  cursor: pointer;
+  justify-self: start;
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 0 14px;
+  border-radius: 999px;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--c-day);
+  background: color-mix(in srgb, var(--c-day) 15%, transparent);
+}
+
+.chipButton:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
+}
+
+/* ---------- Grouped list ---------- */
+.group + .group {
+  margin-top: 10px;
+}
+
+.groupHead {
+  margin: 0;
+  padding: 6px 4px 0;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--fg-2);
+}
+
+.more {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 8px 14px;
+  margin-top: 12px;
+  padding-top: 12px;
+  border-top: 1px solid var(--edge);
+  color: var(--fg-2);
+  font-size: 13px;
+}
+
+.moreButton {
+  all: unset;
+  box-sizing: border-box;
+  cursor: pointer;
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0 20px;
+  border-radius: 999px;
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--c-day);
+  background: color-mix(in srgb, var(--c-day) 15%, transparent);
+}
+
+.moreButton:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
+}
