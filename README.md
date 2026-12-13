@@ -12,7 +12,7 @@ YourOS gives you a private dashboard for your finances. Tell your personal AI ag
 
 Send this repository link with one message to Muse, Claude, ChatGPT or another personal agent:
 
-> Set up my own YourOS from this repository. Read the README and follow docs/install-prompt.md. Use my private Google Sheet and build a private dashboard using the YourOS design.
+> Set up my own YourOS from this repository ([https://github.com/vlasvar/YourOS-public](https://github.com/vlasvar/YourOS-public)). Read the README and follow docs/install-prompt.md. Use my private Google Sheet and build a private dashboard using the YourOS design.
 
 Your agent checks what it can do, helps you set up a private Sheet, and uses the dashboard tools available to it. It can suggest a personal name like **MariaOS**. If it can only access Sheets, it can start maintaining your records and hand off dashboard setup. Each person gets their own copy and data.
 
