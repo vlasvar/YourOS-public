@@ -6,15 +6,24 @@
 
 ## English
 
-YourOS gives you a private dashboard for your finances. Tell your personal AI agent what you spent or send it a statement. The agent updates your own Google Sheet. Open the dashboard on your phone or computer to see balances, spending, upcoming bills and your budget.
+YourOS gives you a private dashboard for your finances. Tell your personal AI agent what you spent or send it a statement. An agent with permission to update financial records keeps your Google Sheet current. Open the dashboard on your phone or computer to see balances, spending, upcoming bills and your budget.
 
 ### Set up your own YourOS
 
-Send this repository link with one message to Muse, Claude, ChatGPT or another personal agent:
+Send one of these messages to a personal agent with Google Sheets access.
 
-> Set up my own YourOS from this repository ([https://github.com/vlasvar/YourOS-public](https://github.com/vlasvar/YourOS-public)). Read the README and follow docs/install-prompt.md. Use my private Google Sheet and build a private dashboard using the YourOS design.
+**Create a new Sheet**
 
-Your agent checks what it can do, helps you set up a private Sheet, and uses the dashboard tools available to it. It can suggest a personal name like **MariaOS**. If it can only access Sheets, it can start maintaining your records and hand off dashboard setup. Each person gets their own copy and data.
+> Set up my own YourOS from this repository ([https://github.com/vlasvar/YourOS-public](https://github.com/vlasvar/YourOS-public)). Read the README and follow docs/install-prompt.md. Create a new private Google Sheet from the starter template and set up my private, read-only dashboard. Use the no-execution setup.
+
+**Use my existing Sheet**
+
+> Set up my own YourOS from this repository ([https://github.com/vlasvar/YourOS-public](https://github.com/vlasvar/YourOS-public)). Read the README and follow docs/install-prompt.md. Use my existing Google Sheet: [paste its name or link here]. Set up my private, read-only dashboard. Use the no-execution setup.
+
+The agent checks the selected Sheet's sharing before reading records.
+The [blank starter workbook](templates/your-os-starter.v1.xlsx),
+[workbook JSON](templates/workbook-template.v1.json) and
+[design kit](docs/dashboard-design.md) open without running code.
 
 ### Everyday use
 
@@ -28,15 +37,24 @@ Open the dashboard whenever you want to check what's left until payday or see yo
 
 ## Ελληνικά
 
-Το YourOS είναι ο ιδιωτικός πίνακας για τα οικονομικά σου. Λες στον προσωπικό σου βοηθό τι ξόδεψες ή του στέλνεις ένα αντίγραφο κινήσεων. Εκείνος ενημερώνει το δικό σου Google Sheet. Ανοίγεις τον πίνακα από κινητό ή υπολογιστή και βλέπεις υπόλοιπα, έξοδα, υποχρεώσεις και προϋπολογισμό.
+Το YourOS είναι ο ιδιωτικός πίνακας για τα οικονομικά σου. Λες στον προσωπικό σου βοηθό τι ξόδεψες ή του στέλνεις ένα αντίγραφο κινήσεων. Ο βοηθός ενημερώνει το δικό σου Google Sheet εφόσον υποστηρίζει οικονομικές καταγραφές και έχει άδεια επεξεργασίας. Ανοίγεις τον πίνακα από κινητό ή υπολογιστή και βλέπεις υπόλοιπα, έξοδα, υποχρεώσεις και προϋπολογισμό.
 
 ### Στήσε το δικό σου YourOS
 
-Στείλε τον σύνδεσμο αυτού του repo στο Muse, στο Claude, στο ChatGPT ή στον προσωπικό βοηθό που χρησιμοποιείς, μαζί με μία φράση:
+Στείλε ένα από τα παρακάτω μηνύματα σε προσωπικό βοηθό με πρόσβαση στο Google Sheets.
 
-> Στήσε μου το δικό μου YourOS από αυτό το repo ([https://github.com/vlasvar/YourOS-public](https://github.com/vlasvar/YourOS-public))  Διάβασε το README και ακολούθησε το docs/install-prompt.md. Χρησιμοποίησε το ιδιωτικό μου Google Sheet και φτιάξε μου έναν ιδιωτικό πίνακα με το design του YourOS. Μίλησέ μου στα ελληνικά.
+**Για νέο Sheet**
 
-Ο βοηθός ελέγχει τι μπορεί να κάνει, σε βοηθά να στήσεις ένα ιδιωτικό Sheet και χρησιμοποιεί όποια εργαλεία διαθέτει για να φτιάξει τον πίνακα. Μπορεί να του δώσει όνομα όπως **MariaOS**. Αν έχει πρόσβαση μόνο στο Sheet, μπορεί να αρχίσει να ενημερώνει τα στοιχεία σου και να ετοιμάσει οδηγίες για να στηθεί ο πίνακας. Ο καθένας έχει το δικό του αντίγραφο και τα δικά του στοιχεία.
+> Στήσε μου το δικό μου YourOS από αυτό το repo ([https://github.com/vlasvar/YourOS-public](https://github.com/vlasvar/YourOS-public)). Διάβασε το README και ακολούθησε το docs/install-prompt.md. Δημιούργησε νέο ιδιωτικό Google Sheet από το πρότυπο και φτιάξε μου ιδιωτικό πίνακα μόνο για ανάγνωση. Κάνε την εγκατάσταση χωρίς εκτέλεση κώδικα και μίλησέ μου στα ελληνικά.
+
+**Για υπάρχον Sheet**
+
+> Στήσε μου το δικό μου YourOS από αυτό το repo ([https://github.com/vlasvar/YourOS-public](https://github.com/vlasvar/YourOS-public)). Διάβασε το README και ακολούθησε το docs/install-prompt.md. Χρησιμοποίησε το υπάρχον Google Sheet μου: [βάλε εδώ το όνομα ή τον σύνδεσμό του]. Φτιάξε μου ιδιωτικό πίνακα μόνο για ανάγνωση. Κάνε την εγκατάσταση χωρίς εκτέλεση κώδικα και μίλησέ μου στα ελληνικά.
+
+Ο βοηθός ελέγχει ποιος έχει πρόσβαση στο Sheet πριν διαβάσει εγγραφές.
+Το [κενό πρότυπο](templates/your-os-starter.v1.xlsx), το
+[JSON του βιβλίου](templates/workbook-template.v1.json) και οι
+[οδηγίες σχεδίασης](docs/dashboard-design.md) ανοίγουν χωρίς εκτέλεση κώδικα.
 
 ### Καθημερινή χρήση
 

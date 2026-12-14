@@ -1,0 +1,13 @@
+{
+  "version": "1",
+  "typography": {
+    "family": "-apple-system, BlinkMacSystemFont, system-ui, Geist, sans-serif",
+    "numbers": "tabular-nums"
+  },
+  "radiusPx": { "card": 26, "sheet": 32, "row": 14 },
+  "surface": { "panelOpacity": 0.72, "edgeOpacity": 0.08 },
+  "light": { "background": "#f2f2f7", "panel": "#ffffff", "text": "#1c1c1e", "muted": "#6e6e73" },
+  "dark": { "background": "#000000", "panel": "#1c1c1e", "text": "#f2f2f7", "muted": "#98989d" },
+  "accents": { "cash": "#30c262", "allowance": "#3d8bff", "spending": "#ff7a1a", "bills": "#ff9f0a", "documents": "#22b8b0" },
+  "layout": { "minimumWidthPx": 320, "mobileTabBarHeightPx": 56 }
+}

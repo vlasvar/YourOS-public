@@ -1,66 +1,37 @@
 # Set up my own YourOS
 
-Follow this guide when someone shares this repository and asks you to set up
-their own YourOS. Respond in their language. If all they sent was a bare link,
-confirm what they want before creating resources.
+Use this guide when someone asks for a personal YourOS. Respond in their
+language. Read the repo as documentation. Use the workspace and Sheets tools
+already available in the session. Get explicit permission before cloning or
+executing repo code, installing dependencies or running a generator, script
+or Apps Script. An install request alone does not grant that permission.
 
-## What to build
+1. **Select the Sheet.** If the owner gives the name or link of an existing
+   Sheet, use that Sheet. Resolve ambiguous names with the owner and ask for
+   the link if search is unavailable. Create one ledger only when the owner
+   explicitly asks for a new one. Use the [no-execution template](setup.md#create-a-new-sheet).
+   If intent is unclear, ask one question before creating anything. After a
+   timeout, look for the file you were creating before retrying.
+2. **Check sharing first.** [List the Sheet's access](setup.md#check-sheet-sharing)
+   and explain who can view and edit. Stop before reading financial rows or
+   connecting a dashboard if access is wider than intended or unknown.
+3. **Read setup facts.** Check [the selected Sheet's settings](setup.md#read-installation-settings)
+   and ask only for missing, ambiguous or conflicting facts.
+4. **Build a private, read-only dashboard.** Use the [design kit](dashboard-design.md)
+   and [read allowlist](dashboard-reads.md). Verify access to both the page
+   and its data. Show the figures the Sheet supports and report unknown
+   values as unknown. The owner reports transactions and sends files to
+   their personal agent, who updates the Sheet when authorized.
+5. **Verify and hand off.** Compare dashboard figures and dates with the
+   allowed Sheet ranges. Verify that the owner can open the same dashboard on
+   phone and computer and that an unauthorized session cannot read the page
+   or its data. Use the [connector guide](connectors.md) for private access
+   and refresh. Record which checks ran and what still needs confirmation.
+   For an optional write demonstration, use the [synthetic rehearsal](setup.md#rehearse-with-synthetic-data).
+   The [operating guide](assistant-operations.md) covers daily bookkeeping.
 
-> Give me a private dashboard like the one in this repository. I'll tell you
-> about expenses and expected income or send you screenshots and statements.
-> Keep my own Google Sheet up to date. I want to open my dashboard from my
-> phone or computer to check balances, spending and my budget.
-
-Each person gets an independent installation. The personal agent maintains the
-records and the dashboard reads them. Use Google Sheets as the supported storage
-for this setup. Use the private dashboard tools available in your environment.
-
-## Set it up
-
-1. **Check your tools.** Verify that you can read the repo, reach the user's
-   Google Sheets account through an approved connection, and create a private
-   dashboard that stays available across devices. A temporary preview is useful
-   for reviewing design with sample data. Ask for permissions only through the
-   service's own approval flow. Use no other person's account, workbook or
-   credentials. Describe any missing capability in plain language.
-2. **Create or select the user's private Sheet.** Ask what name they want on the
-   dashboard and suggest a title such as MariaOS. Collect the currency, time zone
-   and pay cycle needed for calculations. Use the [setup guide](setup.md) and
-   [workbook contract](workbook.md). Create an empty workbook unless the user
-   chooses an existing one and authorizes its use. Start with balances and bills
-   the user knows. Preserve unknown values, formulas and stable record IDs.
-3. **Build the dashboard.** Start with the workspace's private site or dashboard
-   capability if available. Use the [existing glass components](../web/src/components/glass/)
-   and [dashboard screens](../web/src/app/(command-center)/) as the design
-   reference. Reuse the components where supported. Keep the glass cards, clear
-   financial figures, bottom navigation and mobile layout. Use the owner's chosen
-   name and an optional photo they supply for the private profile. Use initials
-   when they skip the photo. Keep labels readable and check the layout at phone
-   and desktop widths. Provide views
-   for balances, spending, bills and monthly and yearly budgets. Show when
-   figures last changed. This is a place to check in. The user's agent conversation
-   is where they report transactions, send files and correct records.
-4. **Connect and verify.** Read the selected private Sheet through the workspace's
-   authorized data connection or a private server-side connection. Keep Sheet
-   data and credentials out of public HTML, scripts and assets. Use the workspace's
-   private access controls if available. Google access for Sheets is a separate
-   permission, and recipients need no Google OAuth setup for dashboard sign-in
-   on this route. Check the owner can open the same dashboard on phone and computer.
-   Check that a signed-out visitor or another account cannot read the page or its data.
-   Rehearse a synthetic expense and a matching statement: one entry, the right
-   balances and figures updated from the Sheet. Use the values in the
-   [workbook contract](workbook.md) to check the arithmetic.
-5. **Leave the user with a routine.** Share the verified private dashboard link
-   and tell them to keep reporting expenses, income and bills to you. Use the
-   [operating guide](assistant-operations.md) to handle screenshots, statements,
-   reconciliation and evidence. Keep the selected resources and preferences in
-   the user's private workspace so another authorized agent can take over.
-
-## When a capability is missing
-
-If you can maintain the Sheet, start there with permission and hand off the
-dashboard work to a tool or agent with private viewing and a supported data
-connection. If you can only build a preview, use synthetic data. If you have
-chat only, give a short handoff with the verified steps, chosen preferences and
-missing capabilities. Leave secrets and financial records out of handoff text.
-Report exactly what was created and tested. Keep the upstream repo unchanged.
+A chat-only agent can explain setup and prepare a handoff. An agent with
+only Sheet access can verify the chosen Sheet and explain what the workspace
+still needs for a private dashboard. Use synthetic data for previews without
+verified private access. Report exactly what was created and tested. Keep the
+upstream repository unchanged.
