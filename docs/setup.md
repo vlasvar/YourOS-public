@@ -1,60 +1,71 @@
 # Personal setup guide
 
-Use the [setup prompt](install-prompt.md) to set up one person's YourOS.
-The owner talks to their personal agent, the agent maintains the owner's
-private Sheet, and the dashboard reads it.
+Start with the [install prompt](install-prompt.md). If the owner selects an
+existing Sheet, review it in read-only mode. Report missing fields without
+editing the selected ledger during setup.
 
-## Set up the workbook
+## Create a new Sheet
 
-Start with the user's existing authorized Google Sheets connection, if
-available. Create a fresh private workbook using the
-[workbook contract](workbook.md). Use a dedicated private Drive folder for
-statements, insurance, properties and investments if the owner plans to share
-documents with their agent. Keep sharing restricted and verify ownership.
+Only create a ledger when the owner explicitly requests one. Choose one route.
 
-If the agent can run commands, generate the empty workbook definition:
+- **Import the [blank starter workbook](../templates/your-os-starter.v1.xlsx).**
+  In Google Sheets choose **File → Import → Upload → Create new spreadsheet**.
+  In Drive, you can also open the file in Sheets and use **File → Save as
+  Google Sheets**. Keep the native copy in the owner's restricted My Drive.
+  Verify tabs, headers and the eleven named ranges after import. If named
+  ranges did not carry over, restore them via **Data → Named ranges** using
+  the cell mapping in the versioned JSON. The starter's named values are
+  `Today!B1:B11` in the order listed in the workbook contract.
+- **Use [versioned workbook JSON](../templates/workbook-template.v1.json).**
+  This file contains the tabs, headers, starter values and named ranges.
+  Use an authorized Sheets connector to create the requested structure. If
+  it creates only a blank Sheet, create it once and use the JSON as the
+  instructions for ordinary connector or UI actions. Check actual tab IDs
+  from metadata before applying any follow-up API requests.
 
-```sh
-node scripts/workbook-template.mjs Alex 2030-01-01 2030-01-11 UTC
-```
+The starter is empty. Enter only confirmed installation settings.
+Use native Sheets dates for the three Today cycle cells and preserve
+`UNKNOWN` for amounts lacking evidence. See the [workbook contract](workbook.md).
 
-Substitute the owner's values. Submit the JSON through an authorized Sheets
-connection or use it to create the workbook and named ranges in the browser.
-For an authorized Apps Script setup, the repo can also generate a script that
-creates the folder and workbook:
+## Check Sheet sharing
 
-```sh
-node scripts/drive-setup.mjs Alex 2030-01-01 2030-01-11 UTC AlexOS > YourOS.gs
-```
+Before reading financial rows or connecting a dashboard, list every page of
+[Drive permissions](https://developers.google.com/workspace/drive/api/reference/rest/v3/permissions/list)
+for the selected file. Check access inherited from folders or shared drives
+and whether the Sheet is published to the web. In the UI, inspect the Share
+dialog, General access and any parent or shared-drive access. If the agent
+cannot inspect access, ask the owner to check in Drive and report that
+confirmation separately.
 
-Review the script and permissions before running `setupYourOS` in a new private
-Apps Script project. If interrupted, inspect the existing files and use the same
-project and arguments to resume. Verify the Today tab and its eleven named ranges.
-Keep identifiers in the owner's private workspace.
+Tell the owner who can view, comment or edit, and whether access includes a
+group, an organization or anyone with the link. Example: “Restricted. You
+can edit and the named dashboard reader can view.” Stop before continuing
+with real data if access is wider than intended, public or unverified.
+Ask the owner to resolve it and then check again. Ask before changing access.
 
-## Choose a private dashboard surface
+## Read installation settings
 
-Use the workspace's private dashboard or site feature when it can stay
-available across devices, read the selected Sheet securely, and limit access to
-the owner. If any of these are missing, keep the agent and Sheet working and
-hand off the dashboard. The owner can still review the design with synthetic
-data in a preview.
+Read workbook metadata for title, locale and explicit time zone. If present,
+read `Setup!A2:B4` for display name, currency and owner key. Use the Today
+cycle dates in the [workbook contract](workbook.md). Use a clear chosen name
+in the workbook title if no display name is recorded. Confirm currency from
+a declared setting or unambiguous workbook evidence. A locale or inherited
+header is insufficient on its own. Ask only for missing or conflicting
+facts. One recorded cycle does not establish a recurring payday rule.
 
-A dashboard can read through the platform's authorized connection or through a
-server-side integration with read access scoped to the selected Sheet. Verify
-that the connection refreshes after agent updates, and test with a second
-account or signed-out session. Protect the underlying data requests as well as
-the visible page. Keep Sheet identifiers, credentials, real records and profile
-photos out of public assets. Disable built-in email and calendar integrations
-for this setup. Statements or screenshots can go directly to the owner's agent.
+## Rehearse with synthetic data
 
-## Use the bundled app as the reference
+A read-only installation can be verified without a write rehearsal. For a
+bookkeeping demonstration, use a separate synthetic workbook or private copy
+of a synthetic template. Verify its ID differs from the live ledger before
+every write. Seed 100 available, 20 due and 10 reserved with 10 days left.
+Record a 2.80 coffee and reconcile a matching synthetic statement. Verify one
+expense, 97.20 available, 67.20 free and 6.72 per day. Remove the test rows
+or the disposable resource and verify cleanup by reading or listing it.
+Never put the rehearsal data in the live ledger.
 
-Run the [local demo](../README.md#demo) with synthetic data or use its components
-as the design reference. The bundled Next.js app currently uses owner-only
-Google sign-in for a live deployment and a server-side Google service account
-for Sheets. For a live copy in another environment, adapt and test its access
-checks and Sheet connection to use that environment's private mechanisms.
-Keep signed-out requests away from private loaders and protect every action
-that can read or write private data. A local demo or a successful build
-establishes neither live access nor data isolation.
+## Optional reference app
+
+The [local demo](../README.md#demo) requires permission for execution.
+The bundled Next.js app has its own live sign-in and Sheets configuration.
+The no-execution path uses the selected workspace's private capabilities.

@@ -1,0 +1,1683 @@
+{
+  "properties": {
+    "title": "YourOS starter"
+  },
+  "sheets": [
+    {
+      "properties": {
+        "sheetId": 1,
+        "title": "Today",
+        "gridProperties": {
+          "rowCount": 1000,
+          "columnCount": 26,
+          "frozenRowCount": 0
+        }
+      },
+      "data": [
+        {
+          "rowData": [
+            {
+              "values": [
+                {
+                  "userEnteredValue": {
+                    "stringValue": "cos_cycle_start"
+                  }
+                },
+                {
+                  "userEnteredFormat": {
+                    "numberFormat": {
+                      "type": "DATE",
+                      "pattern": "yyyy-mm-dd"
+                    }
+                  }
+                }
+              ]
+            },
+            {
+              "values": [
+                {
+                  "userEnteredValue": {
+                    "stringValue": "cos_cycle_end"
+                  }
+                },
+                {
+                  "userEnteredFormat": {
+                    "numberFormat": {
+                      "type": "DATE",
+                      "pattern": "yyyy-mm-dd"
+                    }
+                  }
+                }
+              ]
+            },
+            {
+              "values": [
+                {
+                  "userEnteredValue": {
+                    "stringValue": "cos_next_payday"
+                  }
+                },
+                {
+                  "userEnteredFormat": {
+                    "numberFormat": {
+                      "type": "DATE",
+                      "pattern": "yyyy-mm-dd"
+                    }
+                  }
+                }
+              ]
+            },
+            {
+              "values": [
+                {
+                  "userEnteredValue": {
+                    "stringValue": "cos_cash_now"
+                  }
+                },
+                {
+                  "userEnteredValue": {
+                    "stringValue": "UNKNOWN"
+                  }
+                }
+              ]
+            },
+            {
+              "values": [
+                {
+                  "userEnteredValue": {
+                    "stringValue": "cos_to_pay"
+                  }
+                },
+                {
+                  "userEnteredValue": {
+                    "stringValue": "UNKNOWN"
+                  }
+                }
+              ]
+            },
+            {
+              "values": [
+                {
+                  "userEnteredValue": {
+                    "stringValue": "cos_free"
+                  }
+                },
+                {
+                  "userEnteredValue": {
+                    "stringValue": "UNKNOWN"
+                  }
+                }
+              ]
+            },
+            {
+              "values": [
+                {
+                  "userEnteredValue": {
+                    "stringValue": "cos_per_day"
+                  }
+                },
+                {
+                  "userEnteredValue": {
+                    "stringValue": "UNKNOWN"
+                  }
+                }
+              ]
+            },
+            {
+              "values": [
+                {
+                  "userEnteredValue": {
+                    "stringValue": "cos_holdback"
+                  }
+                },
+                {
+                  "userEnteredValue": {
+                    "stringValue": "UNKNOWN"
+                  }
+                }
+              ]
+            },
+            {
+              "values": [
+                {
+                  "userEnteredValue": {
+                    "stringValue": "cos_revision"
+                  }
+                },
+                {
+                  "userEnteredValue": {
+                    "stringValue": "youros-1"
+                  }
+                }
+              ]
+            },
+            {
+              "values": [
+                {
+                  "userEnteredValue": {
+                    "stringValue": "cos_last_update"
+                  }
+                },
+                {}
+              ]
+            },
+            {
+              "values": [
+                {
+                  "userEnteredValue": {
+                    "stringValue": "cos_last_note"
+                  }
+                },
+                {}
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "properties": {
+        "sheetId": 2,
+        "title": "Setup",
+        "gridProperties": {
+          "rowCount": 1000,
+          "columnCount": 26,
+          "frozenRowCount": 1
+        }
+      },
+      "data": [
+        {
+          "rowData": [
+            {
+              "values": [
+                {
+                  "userEnteredValue": {
+                    "stringValue": "Field"
+                  }
+                },
+                {
+                  "userEnteredValue": {
+                    "stringValue": "Value"
+                  }
+                }
+              ]
+            },
+            {
+              "values": [
+                {
+                  "userEnteredValue": {
+                    "stringValue": "Display name"
+                  }
+                },
+                {}
+              ]
+            },
+            {
+              "values": [
+                {
+                  "userEnteredValue": {
+                    "stringValue": "Base currency"
+                  }
+                },
+                {}
+              ]
+            },
+            {
+              "values": [
+                {
+                  "userEnteredValue": {
+                    "stringValue": "Owner key"
+                  }
+                },
+                {}
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "properties": {
+        "sheetId": 3,
+        "title": "Transactions",
+        "gridProperties": {
+          "rowCount": 1000,
+          "columnCount": 26,
+          "frozenRowCount": 1
+        }
+      },
+      "data": [
+        {
+          "rowData": [
+            {
+              "values": [
+                {
+                  "userEnteredValue": {
+                    "stringValue": "ID"
+                  }
+                },
+                {
+                  "userEnteredValue": {
+                    "stringValue": "Ημερομηνία"
+                  }
+                },
+                {
+                  "userEnteredValue": {
+                    "stringValue": "Κίνηση"
+                  }
+                },
+                {
+                  "userEnteredValue": {
+                    "stringValue": "Τύπος"
+                  }
+                },
+                {
+                  "userEnteredValue": {
+                    "stringValue": "Κατάσταση"
+                  }
+                },
+                {
+                  "userEnteredValue": {
+                    "stringValue": "Ποσό €"
+                  }
+                },
+                {
+                  "userEnteredValue": {
+                    "stringValue": "Λογαριασμός"
+                  }
+                },
+                {
+                  "userEnteredValue": {
+                    "stringValue": "Προορισμός"
+                  }
+                },
+                {
+                  "userEnteredValue": {
+                    "stringValue": "Κατηγορία"
+                  }
+                },
+                {
+                  "userEnteredValue": {
+                    "stringValue": "Ιδιοκτησία"
+                  }
+                },
+                {
+                  "userEnteredValue": {
+                    "stringValue": "Χρέωση πηγής €"
+                  }
+                },
+                {
+                  "userEnteredValue": {
+                    "stringValue": "Πίστωση προορισμού €"
+                  }
+                },
+                {
+                  "userEnteredValue": {
+                    "stringValue": "Οφειλή ID"
+                  }
+                },
+                {
+                  "userEnteredValue": {
+                    "stringValue": "Επίδραση οφειλής €"
+                  }
+                },
+                {
+                  "userEnteredValue": {
+                    "stringValue": "Προέλευση"
+                  }
+                },
+                {
+                  "userEnteredValue": {
+                    "stringValue": "Πηγή"
+                  }
+                },
+                {
+                  "userEnteredValue": {
+                    "stringValue": "evidence_status"
+                  }
+                },
+                {
+                  "userEnteredValue": {
+                    "stringValue": "source_as_of"
+                  }
+                },
+                {
+                  "userEnteredValue": {
+                    "stringValue": "verified_at"
+                  }
+                },
+                {
+                  "userEnteredValue": {
+                    "stringValue": "refresh_trigger"
+                  }
+                },
+                {
+                  "userEnteredValue": {
+                    "stringValue": "statement_class"
+                  }
+                },
+                {
+                  "userEnteredValue": {
+                    "stringValue": "confirmation_ref"
+                  }
+                },
+                {
+                  "userEnteredValue": {
+                    "stringValue": "confirmation_at"
+                  }
+                },
+                {
+                  "userEnteredValue": {
+                    "stringValue": "Consumption EUR"
+                  }
+                },
+                {
+                  "userEnteredValue": {
+                    "stringValue": "Payroll cycle"
+                  }
+                },
+                {
+                  "userEnteredValue": {
+                    "stringValue": "Signed cash adjustment EUR"
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "properties": {
+        "sheetId": 4,
+        "title": "Accounts",
+        "gridProperties": {
+          "rowCount": 1000,
+          "columnCount": 26,
+          "frozenRowCount": 1
+        }
+      },
+      "data": [
+        {
+          "rowData": [
+            {
+              "values": [
+                {
+                  "userEnteredValue": {
+                    "stringValue": "ID"
+                  }
+                },
+                {
+                  "userEnteredValue": {
+                    "stringValue": "Λογαριασμός"
+                  }
+                },
+                {
+                  "userEnteredValue": {
+                    "stringValue": "Τύπος"
+                  }
+                },
+                {
+                  "userEnteredValue": {
+                    "stringValue": "Στιγμιότυπο €"
+                  }
+                },
+                {
+                  "userEnteredValue": {
+                    "stringValue": "snapshot_as_of"
+                  }
+                },
+                {
+                  "userEnteredValue": {
+                    "stringValue": "Στη ρευστότητα"
+                  }
+                },
+                {
+                  "userEnteredValue": {
+                    "stringValue": "Κινήσεις μετά €"
+                  }
+                },
+                {
+                  "userEnteredValue": {
+                    "stringValue": "Πρόχειρο σύνολο €"
+                  }
+                },
+                {
+                  "userEnteredValue": {
+                    "stringValue": "Ημέρες παλαιότητας"
+                  }
+                },
+                {
+                  "userEnteredValue": {
+                    "stringValue": "Πλήρης συμφωνία"
+                  }
+                },
+                {
+                  "userEnteredValue": {
+                    "stringValue": "Σήμερα €"
+                  }
+                },
+                {
+                  "userEnteredValue": {
+                    "stringValue": "Προέλευση"
+                  }
+                },
+                {
+                  "userEnteredValue": {
+                    "stringValue": "Πηγή"
+                  }
+                },
+                {
+                  "userEnteredValue": {
+                    "stringValue": "Σημείωση"
+                  }
+                },
+                {
+                  "userEnteredValue": {
+                    "stringValue": "evidence_status"
+                  }
+                },
+                {
+                  "userEnteredValue": {
+                    "stringValue": "source_as_of"
+                  }
+                },
+                {
+                  "userEnteredValue": {
+                    "stringValue": "verified_at"
+                  }
+                },
+                {
+                  "userEnteredValue": {
+                    "stringValue": "refresh_trigger"
+                  }
+                },
+                {
+                  "userEnteredValue": {
+                    "stringValue": "statement_class"
+                  }
+                },
+                {
+                  "userEnteredValue": {
+                    "stringValue": "confirmation_ref"
+                  }
+                },
+                {
+                  "userEnteredValue": {
+                    "stringValue": "confirmation_at"
+                  }
+                },
+                {
+                  "userEnteredValue": {
+                    "stringValue": "identity_group"
+                  }
+                },
+                {
+                  "userEnteredValue": {
+                    "stringValue": "identity_status"
+                  }
+                },
+                {
+                  "userEnteredValue": {
+                    "stringValue": "current_as_of"
+                  }
+                },
+                {
+                  "userEnteredValue": {
+                    "stringValue": "current_evidence_status"
+                  }
+                },
+                {
+                  "userEnteredValue": {
+                    "stringValue": "countable"
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "properties": {
+        "sheetId": 5,
+        "title": "Budget",
+        "gridProperties": {
+          "rowCount": 1000,
+          "columnCount": 26,
+          "frozenRowCount": 4
+        }
+      },
+      "data": [
+        {
+          "rowData": [
+            {
+              "values": []
+            },
+            {
+              "values": []
+            },
+            {
+              "values": []
+            },
+            {
+              "values": [
+                {
+                  "userEnteredValue": {
+                    "stringValue": "record_id"
+                  }
+                },
+                {
+                  "userEnteredValue": {
+                    "stringValue": "cycle"
+                  }
+                },
+                {
+                  "userEnteredValue": {
+                    "stringValue": "tier"
+                  }
+                },
+                {
+                  "userEnteredValue": {
+                    "stringValue": "item"
+                  }
+                },
+                {
+                  "userEnteredValue": {
+                    "stringValue": "planned_eur"
+                  }
+                },
+                {
+                  "userEnteredValue": {
+                    "stringValue": "due_date"
+                  }
+                },
+                {
+                  "userEnteredValue": {
+                    "stringValue": "status"
+                  }
+                },
+                {
+                  "userEnteredValue": {
+                    "stringValue": "source"
+                  }
+                },
+                {
+                  "userEnteredValue": {
+                    "stringValue": "owner"
+                  }
+                },
+                {
+                  "userEnteredValue": {
+                    "stringValue": "notes"
+                  }
+                },
+                {
+                  "userEnteredValue": {
+                    "stringValue": "schedule_id"
+                  }
+                },
+                {
+                  "userEnteredValue": {
+                    "stringValue": "calculation_label"
+                  }
+                },
+                {
+                  "userEnteredValue": {
+                    "stringValue": "calculation_value"
+                  }
+                },
+                {
+                  "userEnteredValue": {
+                    "stringValue": "actual_paid_eur"
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "properties": {
+        "sheetId": 6,
+        "title": "Schedule",
+        "gridProperties": {
+          "rowCount": 1000,
+          "columnCount": 26,
+          "frozenRowCount": 1
+        }
+      },
+      "data": [
+        {
+          "rowData": [
+            {
+              "values": [
+                {
+                  "userEnteredValue": {
+                    "stringValue": "ID"
+                  }
+                },
+                {
+                  "userEnteredValue": {
+                    "stringValue": "Υποχρέωση ή έσοδο"
+                  }
+                },
+                {
+                  "userEnteredValue": {
+                    "stringValue": "Προθεσμία"
+                  }
+                },
+                {
+                  "userEnteredValue": {
+                    "stringValue": "Ποσό €"
+                  }
+                },
+                {
+                  "userEnteredValue": {
+                    "stringValue": "Κατάσταση"
+                  }
+                },
+                {
+                  "userEnteredValue": {
+                    "stringValue": "Βάση ποσού"
+                  }
+                },
+                {
+                  "userEnteredValue": {
+                    "stringValue": "Ημερομηνία πληρωμής"
+                  }
+                },
+                {
+                  "userEnteredValue": {
+                    "stringValue": "Λογαριασμός"
+                  }
+                },
+                {
+                  "userEnteredValue": {
+                    "stringValue": "Προέλευση"
+                  }
+                },
+                {
+                  "userEnteredValue": {
+                    "stringValue": "Πηγή"
+                  }
+                },
+                {
+                  "userEnteredValue": {
+                    "stringValue": "Σημείωση"
+                  }
+                },
+                {
+                  "userEnteredValue": {
+                    "stringValue": "obligation_id"
+                  }
+                },
+                {
+                  "userEnteredValue": {
+                    "stringValue": "category"
+                  }
+                },
+                {
+                  "userEnteredValue": {
+                    "stringValue": "owner"
+                  }
+                },
+                {
+                  "userEnteredValue": {
+                    "stringValue": "evidence_status"
+                  }
+                },
+                {
+                  "userEnteredValue": {
+                    "stringValue": "source_as_of"
+                  }
+                },
+                {
+                  "userEnteredValue": {
+                    "stringValue": "verified_at"
+                  }
+                },
+                {
+                  "userEnteredValue": {
+                    "stringValue": "refresh_trigger"
+                  }
+                },
+                {
+                  "userEnteredValue": {
+                    "stringValue": "statement_class"
+                  }
+                },
+                {
+                  "userEnteredValue": {
+                    "stringValue": "confirmation_ref"
+                  }
+                },
+                {
+                  "userEnteredValue": {
+                    "stringValue": "confirmation_at"
+                  }
+                },
+                {
+                  "userEnteredValue": {
+                    "stringValue": "identity_group"
+                  }
+                },
+                {
+                  "userEnteredValue": {
+                    "stringValue": "countable"
+                  }
+                },
+                {
+                  "userEnteredValue": {
+                    "stringValue": "required"
+                  }
+                },
+                {
+                  "userEnteredValue": {
+                    "stringValue": "identity_status"
+                  }
+                },
+                {
+                  "userEnteredValue": {
+                    "stringValue": "duplicate_occurrence_count"
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "properties": {
+        "sheetId": 7,
+        "title": "Obligations",
+        "gridProperties": {
+          "rowCount": 1000,
+          "columnCount": 26,
+          "frozenRowCount": 1
+        }
+      },
+      "data": [
+        {
+          "rowData": [
+            {
+              "values": [
+                {
+                  "userEnteredValue": {
+                    "stringValue": "ID"
+                  }
+                },
+                {
+                  "userEnteredValue": {
+                    "stringValue": "Οφειλή"
+                  }
+                },
+                {
+                  "userEnteredValue": {
+                    "stringValue": "Κατάσταση"
+                  }
+                },
+                {
+                  "userEnteredValue": {
+                    "stringValue": "Ιστορικό υπόλοιπο €"
+                  }
+                },
+                {
+                  "userEnteredValue": {
+                    "stringValue": "balance_as_of"
+                  }
+                },
+                {
+                  "userEnteredValue": {
+                    "stringValue": "Δόση €"
+                  }
+                },
+                {
+                  "userEnteredValue": {
+                    "stringValue": "Προθεσμία"
+                  }
+                },
+                {
+                  "userEnteredValue": {
+                    "stringValue": "Πληρωμή"
+                  }
+                },
+                {
+                  "userEnteredValue": {
+                    "stringValue": "Συμφωνία"
+                  }
+                },
+                {
+                  "userEnteredValue": {
+                    "stringValue": "Προέλευση"
+                  }
+                },
+                {
+                  "userEnteredValue": {
+                    "stringValue": "Πηγή"
+                  }
+                },
+                {
+                  "userEnteredValue": {
+                    "stringValue": "Σημείωση"
+                  }
+                },
+                {
+                  "userEnteredValue": {
+                    "stringValue": "evidence_status"
+                  }
+                },
+                {
+                  "userEnteredValue": {
+                    "stringValue": "source_as_of"
+                  }
+                },
+                {
+                  "userEnteredValue": {
+                    "stringValue": "verified_at"
+                  }
+                },
+                {
+                  "userEnteredValue": {
+                    "stringValue": "refresh_trigger"
+                  }
+                },
+                {
+                  "userEnteredValue": {
+                    "stringValue": "statement_class"
+                  }
+                },
+                {
+                  "userEnteredValue": {
+                    "stringValue": "confirmation_ref"
+                  }
+                },
+                {
+                  "userEnteredValue": {
+                    "stringValue": "confirmation_at"
+                  }
+                },
+                {
+                  "userEnteredValue": {
+                    "stringValue": "identity_status"
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "properties": {
+        "sheetId": 8,
+        "title": "Insurance",
+        "gridProperties": {
+          "rowCount": 1000,
+          "columnCount": 35,
+          "frozenRowCount": 1
+        }
+      },
+      "data": [
+        {
+          "rowData": [
+            {
+              "values": [
+                {
+                  "userEnteredValue": {
+                    "stringValue": "ID"
+                  }
+                },
+                {
+                  "userEnteredValue": {
+                    "stringValue": "Ασφάλεια"
+                  }
+                },
+                {
+                  "userEnteredValue": {
+                    "stringValue": "Ασφαλιστής"
+                  }
+                },
+                {
+                  "userEnteredValue": {
+                    "stringValue": "Πρόσωπο ή αντικείμενο"
+                  }
+                },
+                {
+                  "userEnteredValue": {
+                    "stringValue": "Κατάσταση"
+                  }
+                },
+                {
+                  "userEnteredValue": {
+                    "stringValue": "Πληρωμή"
+                  }
+                },
+                {
+                  "userEnteredValue": {
+                    "stringValue": "Έναρξη"
+                  }
+                },
+                {
+                  "userEnteredValue": {
+                    "stringValue": "Λήξη"
+                  }
+                },
+                {
+                  "userEnteredValue": {
+                    "stringValue": "Ανανέωση"
+                  }
+                },
+                {
+                  "userEnteredValue": {
+                    "stringValue": "Επόμενο ασφάλιστρο"
+                  }
+                },
+                {
+                  "userEnteredValue": {
+                    "stringValue": "Τελευταίο ασφάλιστρο €"
+                  }
+                },
+                {
+                  "userEnteredValue": {
+                    "stringValue": "Προέλευση"
+                  }
+                },
+                {
+                  "userEnteredValue": {
+                    "stringValue": "Πηγή"
+                  }
+                },
+                {
+                  "userEnteredValue": {
+                    "stringValue": "Σημείωση"
+                  }
+                },
+                {
+                  "userEnteredValue": {
+                    "stringValue": "evidence_status"
+                  }
+                },
+                {
+                  "userEnteredValue": {
+                    "stringValue": "source_as_of"
+                  }
+                },
+                {
+                  "userEnteredValue": {
+                    "stringValue": "verified_at"
+                  }
+                },
+                {
+                  "userEnteredValue": {
+                    "stringValue": "refresh_trigger"
+                  }
+                },
+                {
+                  "userEnteredValue": {
+                    "stringValue": "statement_class"
+                  }
+                },
+                {
+                  "userEnteredValue": {
+                    "stringValue": "confirmation_ref"
+                  }
+                },
+                {
+                  "userEnteredValue": {
+                    "stringValue": "confirmation_at"
+                  }
+                },
+                {
+                  "userEnteredValue": {
+                    "stringValue": "coverage_evidence_status"
+                  }
+                },
+                {
+                  "userEnteredValue": {
+                    "stringValue": "issuance_status"
+                  }
+                },
+                {
+                  "userEnteredValue": {
+                    "stringValue": "policy_dates_evidence_status"
+                  }
+                },
+                {
+                  "userEnteredValue": {
+                    "stringValue": "payment_evidence_status"
+                  }
+                },
+                {
+                  "userEnteredValue": {
+                    "stringValue": "historical_dates"
+                  }
+                },
+                {
+                  "userEnteredValue": {
+                    "stringValue": "Αριθμός συμβολαίου"
+                  }
+                },
+                {
+                  "userEnteredValue": {
+                    "stringValue": "Main coverage"
+                  }
+                },
+                {
+                  "userEnteredValue": {
+                    "stringValue": "Key exclusions"
+                  }
+                },
+                {
+                  "userEnteredValue": {
+                    "stringValue": "Deductibles"
+                  }
+                },
+                {
+                  "userEnteredValue": {
+                    "stringValue": "Claims contact"
+                  }
+                },
+                {
+                  "userEnteredValue": {
+                    "stringValue": "Payment frequency"
+                  }
+                },
+                {
+                  "userEnteredValue": {
+                    "stringValue": "Coverage limit"
+                  }
+                },
+                {
+                  "userEnteredValue": {
+                    "stringValue": "Source folder"
+                  }
+                },
+                {
+                  "userEnteredValue": {
+                    "stringValue": "Last verified"
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "properties": {
+        "sheetId": 9,
+        "title": "Cases",
+        "gridProperties": {
+          "rowCount": 1000,
+          "columnCount": 26,
+          "frozenRowCount": 1
+        }
+      },
+      "data": [
+        {
+          "rowData": [
+            {
+              "values": [
+                {
+                  "userEnteredValue": {
+                    "stringValue": "ID"
+                  }
+                },
+                {
+                  "userEnteredValue": {
+                    "stringValue": "Τομέας"
+                  }
+                },
+                {
+                  "userEnteredValue": {
+                    "stringValue": "Υπόθεση"
+                  }
+                },
+                {
+                  "userEnteredValue": {
+                    "stringValue": "Κατάσταση"
+                  }
+                },
+                {
+                  "userEnteredValue": {
+                    "stringValue": "Υπεύθυνος"
+                  }
+                },
+                {
+                  "userEnteredValue": {
+                    "stringValue": "Ημερομηνία"
+                  }
+                },
+                {
+                  "userEnteredValue": {
+                    "stringValue": "Επόμενη ενέργεια"
+                  }
+                },
+                {
+                  "userEnteredValue": {
+                    "stringValue": "Αναμονή από"
+                  }
+                },
+                {
+                  "userEnteredValue": {
+                    "stringValue": "Προέλευση"
+                  }
+                },
+                {
+                  "userEnteredValue": {
+                    "stringValue": "Πηγή"
+                  }
+                },
+                {
+                  "userEnteredValue": {
+                    "stringValue": "evidence_status"
+                  }
+                },
+                {
+                  "userEnteredValue": {
+                    "stringValue": "source_as_of"
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "properties": {
+        "sheetId": 10,
+        "title": "INBOX",
+        "gridProperties": {
+          "rowCount": 1000,
+          "columnCount": 26,
+          "frozenRowCount": 1
+        }
+      },
+      "data": [
+        {
+          "rowData": [
+            {
+              "values": [
+                {
+                  "userEnteredValue": {
+                    "stringValue": "proposed_id"
+                  }
+                },
+                {
+                  "userEnteredValue": {
+                    "stringValue": "date"
+                  }
+                },
+                {
+                  "userEnteredValue": {
+                    "stringValue": "type"
+                  }
+                },
+                {
+                  "userEnteredValue": {
+                    "stringValue": "source_ref"
+                  }
+                },
+                {
+                  "userEnteredValue": {
+                    "stringValue": "fields"
+                  }
+                },
+                {
+                  "userEnteredValue": {
+                    "stringValue": "confidence"
+                  }
+                },
+                {
+                  "userEnteredValue": {
+                    "stringValue": "status"
+                  }
+                },
+                {
+                  "userEnteredValue": {
+                    "stringValue": "notes"
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "properties": {
+        "sheetId": 11,
+        "title": "Properties",
+        "gridProperties": {
+          "rowCount": 1000,
+          "columnCount": 26,
+          "frozenRowCount": 1
+        }
+      },
+      "data": [
+        {
+          "rowData": [
+            {
+              "values": [
+                {
+                  "userEnteredValue": {
+                    "stringValue": "ID"
+                  }
+                },
+                {
+                  "userEnteredValue": {
+                    "stringValue": "Property"
+                  }
+                },
+                {
+                  "userEnteredValue": {
+                    "stringValue": "Address"
+                  }
+                },
+                {
+                  "userEnteredValue": {
+                    "stringValue": "Type"
+                  }
+                },
+                {
+                  "userEnteredValue": {
+                    "stringValue": "Owner"
+                  }
+                },
+                {
+                  "userEnteredValue": {
+                    "stringValue": "Status"
+                  }
+                },
+                {
+                  "userEnteredValue": {
+                    "stringValue": "Tenant"
+                  }
+                },
+                {
+                  "userEnteredValue": {
+                    "stringValue": "Monthly rent"
+                  }
+                },
+                {
+                  "userEnteredValue": {
+                    "stringValue": "Lease start"
+                  }
+                },
+                {
+                  "userEnteredValue": {
+                    "stringValue": "Lease end"
+                  }
+                },
+                {
+                  "userEnteredValue": {
+                    "stringValue": "Deposit"
+                  }
+                },
+                {
+                  "userEnteredValue": {
+                    "stringValue": "Document"
+                  }
+                },
+                {
+                  "userEnteredValue": {
+                    "stringValue": "Include in owner budget"
+                  }
+                },
+                {
+                  "userEnteredValue": {
+                    "stringValue": "Notes"
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "properties": {
+        "sheetId": 12,
+        "title": "Portfolio",
+        "gridProperties": {
+          "rowCount": 1000,
+          "columnCount": 26,
+          "frozenRowCount": 1
+        }
+      },
+      "data": [
+        {
+          "rowData": [
+            {
+              "values": [
+                {
+                  "userEnteredValue": {
+                    "stringValue": "Ticker"
+                  }
+                },
+                {
+                  "userEnteredValue": {
+                    "stringValue": "Name"
+                  }
+                },
+                {
+                  "userEnteredValue": {
+                    "stringValue": "Type"
+                  }
+                },
+                {
+                  "userEnteredValue": {
+                    "stringValue": "Platform"
+                  }
+                },
+                {
+                  "userEnteredValue": {
+                    "stringValue": "Currency"
+                  }
+                },
+                {
+                  "userEnteredValue": {
+                    "stringValue": "Quantity"
+                  }
+                },
+                {
+                  "userEnteredValue": {
+                    "stringValue": "Average cost"
+                  }
+                },
+                {
+                  "userEnteredValue": {
+                    "stringValue": "Cost basis EUR"
+                  }
+                },
+                {
+                  "userEnteredValue": {
+                    "stringValue": "Opened"
+                  }
+                },
+                {
+                  "userEnteredValue": {
+                    "stringValue": "Status"
+                  }
+                },
+                {
+                  "userEnteredValue": {
+                    "stringValue": "Last updated"
+                  }
+                },
+                {
+                  "userEnteredValue": {
+                    "stringValue": "Notes"
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "properties": {
+        "sheetId": 13,
+        "title": "Portfolio_Log",
+        "gridProperties": {
+          "rowCount": 1000,
+          "columnCount": 26,
+          "frozenRowCount": 1
+        }
+      },
+      "data": [
+        {
+          "rowData": [
+            {
+              "values": [
+                {
+                  "userEnteredValue": {
+                    "stringValue": "Date"
+                  }
+                },
+                {
+                  "userEnteredValue": {
+                    "stringValue": "Ticker"
+                  }
+                },
+                {
+                  "userEnteredValue": {
+                    "stringValue": "Quantity"
+                  }
+                },
+                {
+                  "userEnteredValue": {
+                    "stringValue": "Price"
+                  }
+                },
+                {
+                  "userEnteredValue": {
+                    "stringValue": "Currency"
+                  }
+                },
+                {
+                  "userEnteredValue": {
+                    "stringValue": "FX to EUR"
+                  }
+                },
+                {
+                  "userEnteredValue": {
+                    "stringValue": "Value EUR"
+                  }
+                },
+                {
+                  "userEnteredValue": {
+                    "stringValue": "Cost basis EUR"
+                  }
+                },
+                {
+                  "userEnteredValue": {
+                    "stringValue": "Source"
+                  }
+                },
+                {
+                  "userEnteredValue": {
+                    "stringValue": "Notes"
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "properties": {
+        "sheetId": 14,
+        "title": "Document_Index",
+        "gridProperties": {
+          "rowCount": 1000,
+          "columnCount": 26,
+          "frozenRowCount": 1
+        }
+      },
+      "data": [
+        {
+          "rowData": [
+            {
+              "values": [
+                {
+                  "userEnteredValue": {
+                    "stringValue": "ID"
+                  }
+                },
+                {
+                  "userEnteredValue": {
+                    "stringValue": "File name"
+                  }
+                },
+                {
+                  "userEnteredValue": {
+                    "stringValue": "Drive URL"
+                  }
+                },
+                {
+                  "userEnteredValue": {
+                    "stringValue": "Domain"
+                  }
+                },
+                {
+                  "userEnteredValue": {
+                    "stringValue": "Related record ID"
+                  }
+                },
+                {
+                  "userEnteredValue": {
+                    "stringValue": "Document type"
+                  }
+                },
+                {
+                  "userEnteredValue": {
+                    "stringValue": "Effective date"
+                  }
+                },
+                {
+                  "userEnteredValue": {
+                    "stringValue": "Indexed at"
+                  }
+                },
+                {
+                  "userEnteredValue": {
+                    "stringValue": "Summary"
+                  }
+                },
+                {
+                  "userEnteredValue": {
+                    "stringValue": "Source page"
+                  }
+                },
+                {
+                  "userEnteredValue": {
+                    "stringValue": "Status"
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "namedRanges": [
+    {
+      "name": "cos_cycle_start",
+      "range": {
+        "sheetId": 1,
+        "startRowIndex": 0,
+        "endRowIndex": 1,
+        "startColumnIndex": 1,
+        "endColumnIndex": 2
+      }
+    },
+    {
+      "name": "cos_cycle_end",
+      "range": {
+        "sheetId": 1,
+        "startRowIndex": 1,
+        "endRowIndex": 2,
+        "startColumnIndex": 1,
+        "endColumnIndex": 2
+      }
+    },
+    {
+      "name": "cos_next_payday",
+      "range": {
+        "sheetId": 1,
+        "startRowIndex": 2,
+        "endRowIndex": 3,
+        "startColumnIndex": 1,
+        "endColumnIndex": 2
+      }
+    },
+    {
+      "name": "cos_cash_now",
+      "range": {
+        "sheetId": 1,
+        "startRowIndex": 3,
+        "endRowIndex": 4,
+        "startColumnIndex": 1,
+        "endColumnIndex": 2
+      }
+    },
+    {
+      "name": "cos_to_pay",
+      "range": {
+        "sheetId": 1,
+        "startRowIndex": 4,
+        "endRowIndex": 5,
+        "startColumnIndex": 1,
+        "endColumnIndex": 2
+      }
+    },
+    {
+      "name": "cos_free",
+      "range": {
+        "sheetId": 1,
+        "startRowIndex": 5,
+        "endRowIndex": 6,
+        "startColumnIndex": 1,
+        "endColumnIndex": 2
+      }
+    },
+    {
+      "name": "cos_per_day",
+      "range": {
+        "sheetId": 1,
+        "startRowIndex": 6,
+        "endRowIndex": 7,
+        "startColumnIndex": 1,
+        "endColumnIndex": 2
+      }
+    },
+    {
+      "name": "cos_holdback",
+      "range": {
+        "sheetId": 1,
+        "startRowIndex": 7,
+        "endRowIndex": 8,
+        "startColumnIndex": 1,
+        "endColumnIndex": 2
+      }
+    },
+    {
+      "name": "cos_revision",
+      "range": {
+        "sheetId": 1,
+        "startRowIndex": 8,
+        "endRowIndex": 9,
+        "startColumnIndex": 1,
+        "endColumnIndex": 2
+      }
+    },
+    {
+      "name": "cos_last_update",
+      "range": {
+        "sheetId": 1,
+        "startRowIndex": 9,
+        "endRowIndex": 10,
+        "startColumnIndex": 1,
+        "endColumnIndex": 2
+      }
+    },
+    {
+      "name": "cos_last_note",
+      "range": {
+        "sheetId": 1,
+        "startRowIndex": 10,
+        "endRowIndex": 11,
+        "startColumnIndex": 1,
+        "endColumnIndex": 2
+      }
+    }
+  ]
+}

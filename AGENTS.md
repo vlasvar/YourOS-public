@@ -2,7 +2,7 @@
 
 ## Personal installation
 
-For a request to set up a personal YourOS, follow [the setup prompt](docs/install-prompt.md) in the user's language. Use the available tools to provision a private Sheet and a private dashboard based on the bundled design. The personal agent maintains the records in conversation. The dashboard reads them. Confirm intent if the user sends only a link. Work in the user's own workspace and keep the upstream repo and tracker unchanged during personal setup.
+For a request to set up a personal YourOS, follow [the setup prompt](docs/install-prompt.md) in the user's language. Use the no-execution path by default, select the owner's existing Sheet when specified, and verify sharing before connecting a private read-only dashboard. The personal agent maintains the records in conversation. The dashboard reads them. Confirm intent if the user sends only a link. Work in the user's own workspace and keep the upstream repo and tracker unchanged during personal setup.
 
 ## Development
 
