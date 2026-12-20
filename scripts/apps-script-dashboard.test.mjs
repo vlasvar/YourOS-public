@@ -173,5 +173,101 @@ test('Dashboard.html is self-contained with no external CDN script/style depende
   assert.ok(!/<script[^>]+src=/i.test(dashboardHtml), 'Dashboard.html must not depend on external scripts');
   assert.ok(!/<link[^>]+rel=["']stylesheet/i.test(dashboardHtml), 'Dashboard.html must not depend on external stylesheets');
   assert.ok(dashboardHtml.includes('google.script.run'), 'Dashboard.html must invoke google.script.run');
+  assert.ok(dashboardHtml.includes('initializeYourOSWorkbook'), 'Dashboard.html must support one-click blank Sheet setup');
   assert.ok(dashboardHtml.includes('function esc('), 'Dashboard.html must escape dynamic Sheet values');
+});
+
+test('Code.gs WORKBOOK_TABS stays 100% in sync with templates/workbook-contract.json', () => {
+  const contract = JSON.parse(readFileSync(new URL('../templates/workbook-contract.json', import.meta.url), 'utf8'));
+  const sandbox = {};
+  runInNewContext(codeGs, sandbox);
+  const codeTabs = Object.fromEntries(
+    Array.from(sandbox.WORKBOOK_TABS).map(t => [t.title, { headerRow: t.headerRow, headers: [...t.headers] }]),
+  );
+  assert.deepEqual(codeTabs, contract.tabs);
+});
+
+test('Code.gs detects a brand-new blank sheets.new workbook, initializes all 14 tabs safely, and refuses to overwrite existing data', () => {
+  let title = 'Untitled spreadsheet';
+  const tabs = new Map();
+  const named = new Map();
+
+  function makeSheet(name) {
+    const rows = [];
+    const sheet = {
+      _name: name,
+      _rows: rows,
+      setName(next) { tabs.delete(sheet._name); sheet._name = next; tabs.set(next, sheet); return sheet; },
+      getLastRow: () => rows.length,
+      getLastColumn: () => rows.reduce((m, r) => Math.max(m, r.length), 0),
+      getMaxColumns: () => 26,
+      insertColumnsAfter() {},
+      setFrozenRows() {},
+      getRange(startRow, startCol, numRows = 1, numCols = 1) {
+        return {
+          _sheet: sheet, _row: startRow, _col: startCol,
+          getValue: () => rows[startRow - 1]?.[startCol - 1] ?? '',
+          getValues: () => Array.from({ length: numRows }, (_, r) => Array.from({ length: numCols }, (_, c) => rows[startRow - 1 + r]?.[startCol - 1 + c] ?? '')),
+          setValues(vals) {
+            for (let r = 0; r < vals.length; r++) {
+              while (rows.length < startRow - 1 + r + 1) rows.push([]);
+              for (let c = 0; c < vals[r].length; c++) rows[startRow - 1 + r][startCol - 1 + c] = vals[r][c];
+            }
+          },
+          setNumberFormat() {},
+        };
+      },
+    };
+    tabs.set(name, sheet);
+    return sheet;
+  }
+
+  makeSheet('Sheet1');
+  const ss = {
+    getName: () => title,
+    rename: next => { title = next; },
+    getSpreadsheetTimeZone: () => 'Europe/Athens',
+    getSpreadsheetLocale: () => 'en_GB',
+    getSheets: () => [...tabs.values()],
+    getSheetByName: name => tabs.get(name) || null,
+    insertSheet: name => makeSheet(name),
+    setNamedRange: (name, range) => named.set(name, range),
+    getRangeByName: name => named.get(name) || null,
+  };
+
+  const sandbox = {
+    SpreadsheetApp: { getActiveSpreadsheet: () => ss, flush() {} },
+  };
+  runInNewContext(codeGs, sandbox);
+
+  // 1) Before setup: needsSetup is true, zero warnings, Sheet1 untouched
+  const before = sandbox.getDashboardData();
+  assert.equal(before.meta.needsSetup, true);
+  assert.deepEqual([...before.meta.warnings], []);
+  assert.equal(tabs.size, 1);
+
+  // 2) One-click initialize creates all 14 tabs + 11 named ranges and renames spreadsheet
+  const after = sandbox.initializeYourOSWorkbook({
+    displayName: 'Elena',
+    currency: 'EUR',
+    cycleStart: '2026-12-01',
+    nextPayday: '2027-01-01',
+  });
+  assert.equal(title, 'ElenaOS');
+  assert.equal(tabs.size, 14);
+  assert.equal(named.size, 11);
+  assert.equal(after.meta.needsSetup, false);
+  assert.equal(after.meta.appName, 'ElenaOS');
+  assert.equal(after.meta.currency, 'EUR');
+  assert.equal(after.today.cashNow, null);
+  assert.equal(after.today.cycleStart, '2026-12-01');
+  assert.equal(after.today.cycleEnd, '2026-12-31');
+  assert.equal(after.today.nextPayday, '2027-01-01');
+
+  // 3) Safety: calling initializeYourOSWorkbook again MUST refuse
+  assert.throws(
+    () => sandbox.initializeYourOSWorkbook({ displayName: 'Other', currency: 'USD', cycleStart: '2026-12-01', nextPayday: '2027-01-01' }),
+    /already contains data or a Today tab/,
+  );
+  assert.equal(title, 'ElenaOS');
 });

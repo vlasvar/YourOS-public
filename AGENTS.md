@@ -2,7 +2,7 @@
 
 ## Personal installation
 
-For a request to set up a personal YourOS, follow [the setup prompt](docs/install-prompt.md) in the user's language. Use the no-execution path by default, select the owner's existing Sheet when specified, and verify sharing before connecting a private read-only dashboard. The personal agent maintains the records in conversation. The dashboard reads them. Confirm intent if the user sends only a link. Work in the user's own workspace and keep the upstream repo and tracker unchanged during personal setup.
+When someone shares this repository and says "install it" (or asks to set up their own YourOS), follow [docs/install-prompt.md](docs/install-prompt.md) and [llms.txt](llms.txt) in the user's language. Do **not** install `web/`, run `npm`, or ask non-technical users for Vercel, GitHub, OAuth, or Service Account credentials unless they explicitly ask to self-host the Next.js PWA. Default to the zero-hosting `sheets.new` + [`apps-script/`](apps-script/) glass dashboard (or an in-chat/workspace-native private dashboard), select the owner's existing Sheet when specified, and verify sharing is Restricted before reading real records. Only pause to confirm intent if the user sent a bare link with zero instruction. Keep the upstream repo and tracker unchanged during personal setup.
 
 ## Development
 

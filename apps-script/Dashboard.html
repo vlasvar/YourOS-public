@@ -648,6 +648,48 @@
       font-size: 13px;
       color: var(--fg-2);
     }
+
+    .setup-form {
+      display: grid;
+      gap: 14px;
+      max-width: 520px;
+    }
+    .setup-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+      gap: 12px;
+    }
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--fg-2);
+    }
+    .field input, .field select {
+      font: inherit;
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--fg);
+      background: var(--panel);
+      border: 1px solid var(--edge);
+      border-radius: 14px;
+      padding: 10px 13px;
+      outline: none;
+    }
+    .field input:focus, .field select:focus {
+      border-color: var(--c-day);
+      box-shadow: 0 0 0 3px color-mix(in srgb, var(--c-day) 20%, transparent);
+    }
+    .btn-primary {
+      background: linear-gradient(135deg, var(--c-day), var(--c-debt));
+      border-color: transparent;
+      color: #ffffff;
+      padding: 11px 18px;
+      font-size: 14px;
+    }
+    .btn-primary:hover { filter: brightness(1.06); background: linear-gradient(135deg, var(--c-day), var(--c-debt)); }
   </style>
 </head>
 <body>
@@ -1157,6 +1199,85 @@
         });
       }
 
+      function defaultCycleDates(todayIso) {
+        var base = /^\d{4}-\d{2}-\d{2}$/.test(todayIso || '') ? todayIso : new Date().toISOString().slice(0, 10);
+        var y = Number(base.slice(0, 4));
+        var m = Number(base.slice(5, 7));
+        var start = y + '-' + ('0' + m).slice(-2) + '-01';
+        var ny = m === 12 ? y + 1 : y;
+        var nm = m === 12 ? 1 : m + 1;
+        var nextPayday = ny + '-' + ('0' + nm).slice(-2) + '-01';
+        return { start: start, nextPayday: nextPayday };
+      }
+
+      function renderSetupScreen() {
+        var meta = state.data.meta;
+        var dates = defaultCycleDates(meta.today);
+        var cur = meta.currency || 'EUR';
+        return renderHero('Welcome to YourOS', 'One-click setup for your private Google Sheet') +
+          '<section class="glass card">' +
+            '<h2 style="margin:0 0 6px;font-size:19px">Create your YourOS Sheet tabs</h2>' +
+            '<p style="margin:0 0 18px;font-size:14px;color:var(--fg-2)">This spreadsheet is currently blank. Enter your preferences below and YourOS will create all 14 tabs (Finances, Insurance, Properties, Budget, Schedule, Accounts) and the 11 Today named ranges automatically—nothing leaves your Google account.</p>' +
+            '<form id="setupForm" class="setup-form">' +
+              '<div class="setup-grid">' +
+                '<label class="field">Your first name<input type="text" id="setupName" required placeholder="Alex" value="" /></label>' +
+                '<label class="field">Base currency<select id="setupCurrency">' +
+                  '<option value="EUR"' + (cur === 'EUR' ? ' selected' : '') + '>EUR (€)</option>' +
+                  '<option value="USD"' + (cur === 'USD' ? ' selected' : '') + '>USD ($)</option>' +
+                  '<option value="GBP"' + (cur === 'GBP' ? ' selected' : '') + '>GBP (£)</option>' +
+                  '<option value="CHF"' + (cur === 'CHF' ? ' selected' : '') + '>CHF</option>' +
+                  '<option value="CAD"' + (cur === 'CAD' ? ' selected' : '') + '>CAD ($)</option>' +
+                  '<option value="AUD"' + (cur === 'AUD' ? ' selected' : '') + '>AUD ($)</option>' +
+                '</select></label>' +
+              '</div>' +
+              '<div class="setup-grid">' +
+                '<label class="field">Current pay cycle start<input type="date" id="setupStart" required value="' + esc(dates.start) + '" /></label>' +
+                '<label class="field">Next payday<input type="date" id="setupPayday" required value="' + esc(dates.nextPayday) + '" /></label>' +
+              '</div>' +
+              '<div id="setupErr" style="color:var(--bad);font-size:13px;display:none"></div>' +
+              '<div><button type="submit" class="btn btn-primary" id="setupSubmitBtn">Create my YourOS Sheet</button></div>' +
+            '</form>' +
+          '</section>';
+      }
+
+      function wireSetupForm() {
+        var form = document.getElementById('setupForm');
+        if (!form) return;
+        form.addEventListener('submit', function (e) {
+          e.preventDefault();
+          var btn = document.getElementById('setupSubmitBtn');
+          var errBox = document.getElementById('setupErr');
+          var payload = {
+            displayName: document.getElementById('setupName').value.trim(),
+            currency: document.getElementById('setupCurrency').value.trim(),
+            cycleStart: document.getElementById('setupStart').value.trim(),
+            nextPayday: document.getElementById('setupPayday').value.trim(),
+          };
+          if (!payload.displayName) {
+            errBox.textContent = 'Please enter your first name.';
+            errBox.style.display = 'block';
+            return;
+          }
+          errBox.style.display = 'none';
+          btn.disabled = true;
+          btn.textContent = 'Creating your tabs…';
+
+          window.google.script.run
+            .withSuccessHandler(function (fresh) {
+              state.data = fresh;
+              state.loading = false;
+              render();
+            })
+            .withFailureHandler(function (err) {
+              btn.disabled = false;
+              btn.textContent = 'Create my YourOS Sheet';
+              errBox.textContent = (err && err.message) || String(err || 'Setup failed');
+              errBox.style.display = 'block';
+            })
+            .initializeYourOSWorkbook(payload);
+        });
+      }
+
       function render() {
         var main = document.getElementById('main');
         if (state.error) {
@@ -1171,6 +1292,16 @@
         document.getElementById('sideAppName').textContent = meta.appName;
         document.getElementById('sideAvatar').textContent = initialsOf(meta.displayName);
         document.getElementById('sideSub').textContent = state.isPreview ? 'Synthetic Preview' : 'Private Sheet Dashboard';
+
+        if (meta.needsSetup && !state.isPreview) {
+          main.innerHTML = renderSetupScreen();
+          var topRefS = document.getElementById('topRefreshBtn');
+          if (topRefS) topRefS.addEventListener('click', loadData);
+          var topThemeS = document.getElementById('topThemeBtn');
+          if (topThemeS) topThemeS.addEventListener('click', cycleTheme);
+          wireSetupForm();
+          return;
+        }
 
         if (state.tab === 'spending') main.innerHTML = renderSpending();
         else if (state.tab === 'obligations') main.innerHTML = renderObligations();

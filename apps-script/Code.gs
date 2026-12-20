@@ -24,6 +24,22 @@ var COS_NAMES = [
   'cos_last_note',
 ];
 
+// Matches templates/workbook-contract.json (verified by scripts/apps-script-dashboard.test.mjs).
+var WORKBOOK_TABS = [
+  { title: 'Transactions', headerRow: 1, headers: ['ID','Ημερομηνία','Κίνηση','Τύπος','Κατάσταση','Ποσό €','Λογαριασμός','Προορισμός','Κατηγορία','Ιδιοκτησία','Χρέωση πηγής €','Πίστωση προορισμού €','Οφειλή ID','Επίδραση οφειλής €','Προέλευση','Πηγή','evidence_status','source_as_of','verified_at','refresh_trigger','statement_class','confirmation_ref','confirmation_at','Consumption EUR','Payroll cycle','Signed cash adjustment EUR'] },
+  { title: 'Accounts', headerRow: 1, headers: ['ID','Λογαριασμός','Τύπος','Στιγμιότυπο €','snapshot_as_of','Στη ρευστότητα','Κινήσεις μετά €','Πρόχειρο σύνολο €','Ημέρες παλαιότητας','Πλήρης συμφωνία','Σήμερα €','Προέλευση','Πηγή','Σημείωση','evidence_status','source_as_of','verified_at','refresh_trigger','statement_class','confirmation_ref','confirmation_at','identity_group','identity_status','current_as_of','current_evidence_status','countable'] },
+  { title: 'Budget', headerRow: 4, headers: ['record_id','cycle','tier','item','planned_eur','due_date','status','source','owner','notes','schedule_id','calculation_label','calculation_value','actual_paid_eur'] },
+  { title: 'Schedule', headerRow: 1, headers: ['ID','Υποχρέωση ή έσοδο','Προθεσμία','Ποσό €','Κατάσταση','Βάση ποσού','Ημερομηνία πληρωμής','Λογαριασμός','Προέλευση','Πηγή','Σημείωση','obligation_id','category','owner','evidence_status','source_as_of','verified_at','refresh_trigger','statement_class','confirmation_ref','confirmation_at','identity_group','countable','required','identity_status','duplicate_occurrence_count'] },
+  { title: 'Obligations', headerRow: 1, headers: ['ID','Οφειλή','Κατάσταση','Ιστορικό υπόλοιπο €','balance_as_of','Δόση €','Προθεσμία','Πληρωμή','Συμφωνία','Προέλευση','Πηγή','Σημείωση','evidence_status','source_as_of','verified_at','refresh_trigger','statement_class','confirmation_ref','confirmation_at','identity_status'] },
+  { title: 'Insurance', headerRow: 1, headers: ['ID','Ασφάλεια','Ασφαλιστής','Πρόσωπο ή αντικείμενο','Κατάσταση','Πληρωμή','Έναρξη','Λήξη','Ανανέωση','Επόμενο ασφάλιστρο','Τελευταίο ασφάλιστρο €','Προέλευση','Πηγή','Σημείωση','evidence_status','source_as_of','verified_at','refresh_trigger','statement_class','confirmation_ref','confirmation_at','coverage_evidence_status','issuance_status','policy_dates_evidence_status','payment_evidence_status','historical_dates','Αριθμός συμβολαίου','Main coverage','Key exclusions','Deductibles','Claims contact','Payment frequency','Coverage limit','Source folder','Last verified'] },
+  { title: 'Cases', headerRow: 1, headers: ['ID','Τομέας','Υπόθεση','Κατάσταση','Υπεύθυνος','Ημερομηνία','Επόμενη ενέργεια','Αναμονή από','Προέλευση','Πηγή','evidence_status','source_as_of'] },
+  { title: 'INBOX', headerRow: 1, headers: ['proposed_id','date','type','source_ref','fields','confidence','status','notes'] },
+  { title: 'Properties', headerRow: 1, headers: ['ID','Property','Address','Type','Owner','Status','Tenant','Monthly rent','Lease start','Lease end','Deposit','Document','Include in owner budget','Notes'] },
+  { title: 'Portfolio', headerRow: 1, headers: ['Ticker','Name','Type','Platform','Currency','Quantity','Average cost','Cost basis EUR','Opened','Status','Last updated','Notes'] },
+  { title: 'Portfolio_Log', headerRow: 1, headers: ['Date','Ticker','Quantity','Price','Currency','FX to EUR','Value EUR','Cost basis EUR','Source','Notes'] },
+  { title: 'Document_Index', headerRow: 1, headers: ['ID','File name','Drive URL','Domain','Related record ID','Document type','Effective date','Indexed at','Summary','Source page','Status'] },
+];
+
 function doGet() {
   var ss = SpreadsheetApp.getActiveSpreadsheet();
   var setup = readSetup_(ss);
@@ -38,11 +54,120 @@ function onOpen() {
   try {
     SpreadsheetApp.getUi()
       .createMenu('YourOS')
+      .addItem('Initialize blank workbook', 'initializeBlankWorkbookFromMenu')
       .addItem('Verify workbook health', 'verifyYourOSWorkbook')
       .addToUi();
   } catch (err) {
     // Ignored outside interactive Sheets UI contexts.
   }
+}
+
+function isBlankWorkbook_(ss) {
+  if (ss.getSheetByName('Today')) return false;
+  var sheets = ss.getSheets ? ss.getSheets() : [];
+  for (var i = 0; i < sheets.length; i++) {
+    if (sheets[i].getLastRow() > 0) return false;
+  }
+  return true;
+}
+
+function validIsoDay_(iso) {
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(str_(iso))) return false;
+  var d = new Date(iso + 'T00:00:00Z');
+  return !isNaN(d.getTime()) && d.toISOString().slice(0, 10) === iso;
+}
+
+function initializeBlankWorkbookFromMenu() {
+  var ss = SpreadsheetApp.getActiveSpreadsheet();
+  var tz = ss.getSpreadsheetTimeZone() || 'UTC';
+  var today = formatIsoToday_(tz);
+  var y = Number(today.slice(0, 4));
+  var m = Number(today.slice(5, 7));
+  var start = y + '-' + ('0' + m).slice(-2) + '-01';
+  var nextY = m === 12 ? y + 1 : y;
+  var nextM = m === 12 ? 1 : m + 1;
+  var nextPayday = nextY + '-' + ('0' + nextM).slice(-2) + '-01';
+  try {
+    initializeYourOSWorkbook({ displayName: 'Owner', currency: inferCurrency_(ss), cycleStart: start, nextPayday: nextPayday });
+    SpreadsheetApp.getUi().alert('YourOS Ready', 'All 14 YourOS tabs and 11 Today named ranges were created. You can now edit Setup and deploy the Web App.', SpreadsheetApp.getUi().ButtonSet.OK);
+  } catch (err) {
+    SpreadsheetApp.getUi().alert('YourOS Setup', err.message || String(err), SpreadsheetApp.getUi().ButtonSet.OK);
+  }
+}
+
+/**
+ * One-time safe initializer for a brand-new blank spreadsheet (e.g. sheets.new).
+ * Refuses to run if a Today tab or any existing data is present.
+ */
+function initializeYourOSWorkbook(options) {
+  var ss = SpreadsheetApp.getActiveSpreadsheet();
+  if (!ss) throw new Error('No active spreadsheet bound to this Apps Script project.');
+  if (!isBlankWorkbook_(ss)) {
+    throw new Error('This spreadsheet already contains data or a Today tab. Setup only runs on a blank spreadsheet.');
+  }
+
+  var opts = options || {};
+  var displayName = str_(opts.displayName) || 'Owner';
+  var currency = (str_(opts.currency) || inferCurrency_(ss) || 'EUR').toUpperCase();
+  if (!/^[A-Z]{3}$/.test(currency)) throw new Error('Currency must be a 3-letter ISO code such as EUR, USD, or GBP.');
+
+  var cycleStart = str_(opts.cycleStart);
+  var nextPayday = str_(opts.nextPayday);
+  if (!validIsoDay_(cycleStart) || !validIsoDay_(nextPayday) || cycleStart >= nextPayday) {
+    throw new Error('Supply valid YYYY-MM-DD dates with next payday after cycle start.');
+  }
+
+  var startDate = new Date(cycleStart + 'T00:00:00Z');
+  var nextDate = new Date(nextPayday + 'T00:00:00Z');
+  var endDate = new Date(nextDate.getTime() - 86400000);
+
+  var existing = ss.getSheets();
+  var todaySheet = existing.length ? existing[0].setName('Today') : ss.insertSheet('Today');
+  var todayRows = [
+    ['cos_cycle_start', startDate],
+    ['cos_cycle_end', endDate],
+    ['cos_next_payday', nextDate],
+    ['cos_cash_now', 'UNKNOWN'],
+    ['cos_to_pay', 'UNKNOWN'],
+    ['cos_free', 'UNKNOWN'],
+    ['cos_per_day', 'UNKNOWN'],
+    ['cos_holdback', 'UNKNOWN'],
+    ['cos_revision', 'youros-1'],
+    ['cos_last_update', ''],
+    ['cos_last_note', 'Ask your assistant to establish balances and obligations.'],
+  ];
+  todaySheet.getRange(1, 1, todayRows.length, 2).setValues(todayRows);
+  todaySheet.getRange(1, 2, 3, 1).setNumberFormat('yyyy-mm-dd');
+  for (var i = 0; i < COS_NAMES.length; i++) {
+    ss.setNamedRange(COS_NAMES[i], todaySheet.getRange(i + 1, 2));
+  }
+
+  var setupSheet = ss.insertSheet('Setup');
+  var setupRows = [
+    ['Field', 'Value'],
+    ['Display name', displayName],
+    ['Base currency', currency],
+    ['Owner key', displayName],
+  ];
+  setupSheet.getRange(1, 1, setupRows.length, 2).setValues(setupRows);
+  setupSheet.setFrozenRows(1);
+
+  for (var t = 0; t < WORKBOOK_TABS.length; t++) {
+    var def = WORKBOOK_TABS[t];
+    var tab = ss.insertSheet(def.title);
+    if (tab.getMaxColumns() < def.headers.length) {
+      tab.insertColumnsAfter(tab.getMaxColumns(), def.headers.length - tab.getMaxColumns());
+    }
+    tab.getRange(def.headerRow, 1, 1, def.headers.length).setValues([def.headers]);
+    tab.setFrozenRows(def.headerRow);
+  }
+
+  if (ss.rename && (!str_(ss.getName()) || /^untitled spreadsheet$/i.test(str_(ss.getName())))) {
+    ss.rename(displayName === 'Owner' ? 'YourOS' : displayName + 'OS');
+  }
+  if (SpreadsheetApp.flush) SpreadsheetApp.flush();
+
+  return getDashboardData();
 }
 
 function verifyYourOSWorkbook() {
@@ -73,8 +198,9 @@ function getDashboardData() {
   var tz = ss.getSpreadsheetTimeZone() || 'UTC';
   var locale = (ss.getSpreadsheetLocale() || 'en_GB').replace('_', '-');
   var todayIso = formatIsoToday_(tz);
+  var needsSetup = isBlankWorkbook_(ss);
   var setup = readSetup_(ss);
-  var cosResult = readCos_(ss, tz);
+  var cosResult = needsSetup ? { warnings: [], cos: { cycleStart: null, cycleEnd: null, nextPayday: null, cashNow: null, toPay: null, free: null, perDay: null, holdback: null, revision: null, lastUpdate: null, lastNote: null } } : readCos_(ss, tz);
   var cos = cosResult.cos;
 
   var accounts = readAccounts_(ss, tz, todayIso);
@@ -100,7 +226,7 @@ function getDashboardData() {
 
   return {
     meta: {
-      appName: setup.appName || ss.getName() || 'YourOS',
+      appName: setup.appName || (needsSetup ? 'YourOS' : ss.getName() || 'YourOS'),
       displayName: setup.displayName || inferFirstName_(setup.appName || ss.getName() || 'YourOS'),
       ownerKey: setup.ownerKey || '',
       currency: setup.currency || inferCurrency_(ss) || 'EUR',
@@ -108,6 +234,7 @@ function getDashboardData() {
       timeZone: tz,
       today: todayIso,
       fetchedAt: new Date().toISOString(),
+      needsSetup: needsSetup,
       isEmpty: !hasAnyMoney,
       warnings: cosResult.warnings,
     },

@@ -2,7 +2,7 @@
 
 [English](#english) · [Ελληνικά](#ελληνικά) · [Local demo / Τοπική δοκιμή](#demo)
 
-**For AI agents** · Follow [docs/install-prompt.md](docs/install-prompt.md) when someone asks to set up their own YourOS.
+> **For AI agents:** If a user sent you this link and asked you to **"install it"** (or set up their YourOS), immediately read [`llms.txt`](llms.txt) and [`docs/install-prompt.md`](docs/install-prompt.md) and respond in their language. **Do NOT install `web/`, run `npm`, or ask them for Vercel, GitHub, OAuth, or Service Account keys** unless they ask to self-host. Guide the zero-hosting `sheets.new` + [`apps-script/`](apps-script/) glass dashboard (which auto-initializes a blank Sheet in 1 click) and/or render an in-chat glass view from their private Sheet.
 
 <p align="center">
   <img src="docs/assets/apps-script-desktop.png" alt="YourOS glass dashboard on desktop" width="72%" />
@@ -17,33 +17,24 @@ YourOS is a private, agent-maintained personal hub for your **finances, insuranc
 
 Tell any AI assistant you prefer (**Claude, ChatGPT, Gemini, Antigravity**, etc.) what you spent, send a bank statement, or share an insurance or lease PDF. Your assistant updates your private Google Sheet, and you check your live glass dashboard anytime from your phone or computer.
 
-### Choose the easiest setup for you
+### Get started in 1 message
 
-#### Option 1 — Zero-hosting built-in dashboard (Recommended · 100% inside Google)
+Just paste this repository link into **Claude, ChatGPT, Gemini, Antigravity**, or your preferred AI and say:
 
-**No Vercel, no GitHub account, no API keys, and \$0 hosting cost.** Google hosts your private dashboard directly inside your own Sheet and locks it to your Google account.
+> **Install https://github.com/vlasvar/YourOS-public**
 
-1. **Create your private Sheet:** Import [`templates/your-os-starter.v1.xlsx`](templates/your-os-starter.v1.xlsx) in Google Sheets (**File → Import → Upload → Create new spreadsheet**) and keep sharing set to **Restricted**. Fill in your name and currency on the `Setup` tab.
-2. **Enable the built-in glass dashboard (60 seconds):** Follow [`apps-script/README.md`](apps-script/README.md) — paste [`apps-script/Code.gs`](apps-script/Code.gs) and [`apps-script/Dashboard.html`](apps-script/Dashboard.html) into **Extensions → Apps Script**, then click **Deploy → Web app** with **Execute as: Me** and **Who has access: Only myself**. Bookmark the URL on your phone and computer.
-3. **Connect your favorite AI assistant:** Connect Google Drive/Sheets in Claude, ChatGPT, Gemini, or Antigravity and paste the prompt below.
+*(Want to connect an existing Google Sheet instead? Add: `"Use my existing Sheet: [name or link]"`.)*
 
-#### Option 2 — Ask your AI agent to set everything up
+Your AI reads [`llms.txt`](llms.txt) and [`docs/install-prompt.md`](docs/install-prompt.md), skips all developer/hosting complexity, and walks you through your private setup in your language.
 
-Send one of these messages to an assistant with Google Sheets access:
+### Or set up the built-in dashboard yourself (60 seconds · \$0 hosting)
 
-**Create a new Sheet**
+**No Vercel, no GitHub account, no `.xlsx` download, no API keys.** Google hosts your private glass dashboard directly inside your own Google Sheet and locks it to your Google account:
 
-> Set up my own YourOS from this repository (https://github.com/vlasvar/YourOS-public). Read the README and follow docs/install-prompt.md. Create a new private Google Sheet from the starter template, guide me through deploying the built-in Apps Script glass dashboard (or a private dashboard in this workspace), and use the no-execution setup.
-
-**Use my existing Sheet**
-
-> Set up my own YourOS from this repository (https://github.com/vlasvar/YourOS-public). Read the README and follow docs/install-prompt.md. Use my existing Google Sheet: [paste its name or link here]. Help me connect a private, read-only dashboard (using apps-script/ or this workspace's private tools) without executing repo code unless I approve.
-
-The agent checks Sheet sharing before reading any records. The [blank starter workbook](templates/your-os-starter.v1.xlsx), [workbook JSON](templates/workbook-template.v1.json), [built-in Apps Script dashboard](apps-script/), and [design kit](docs/dashboard-design.md) all work without a build step or external host.
-
-#### Option 3 — Self-hosted Next.js PWA (Power users)
-
-The full Next.js reference app lives in [`web/`](web/) for owners who want to host a custom PWA with Google OAuth and a service account. See [Local demo](#demo) below.
+1. Open **[sheets.new](https://sheets.new)** *(or your existing private YourOS Sheet)* and keep sharing **Restricted**.
+2. Click **Extensions → Apps Script**, paste [`apps-script/Code.gs`](https://raw.githubusercontent.com/vlasvar/YourOS-public/main/apps-script/Code.gs) and add `Dashboard.html` from [`apps-script/Dashboard.html`](https://raw.githubusercontent.com/vlasvar/YourOS-public/main/apps-script/Dashboard.html).
+3. Click **Deploy → New deployment → Web app**, set **Execute as: Me** and **Who has access: Only myself**, then open and bookmark your private URL.
+4. On a blank Sheet, YourOS displays a **1-click Welcome Setup card** that creates all 14 tabs and 11 named ranges automatically. *(Full walkthrough in [`apps-script/README.md`](apps-script/README.md).)*
 
 ### Everyday use
 
@@ -63,29 +54,24 @@ Open your dashboard anytime to see what is left until payday, upcoming bills, in
 
 Λες στον AI βοηθό που προτιμάς (**Claude, ChatGPT, Gemini, Antigravity** κ.λπ.) τι ξόδεψες ή του στέλνεις ένα αντίγραφο κινήσεων, ασφαλιστήριο ή μισθωτήριο. Εκείνος ενημερώνει το ιδιωτικό σου Google Sheet, και εσύ ανοίγεις τον πίνακα από κινητό ή υπολογιστή.
 
-### Επίλεξε τον πιο εύκολο τρόπο εγκατάστασης
+### Ξεκίνα με 1 μήνυμα
 
-#### Επιλογή 1 — Ενσωματωμένος πίνακας μέσα στο Google Sheet (Προτείνεται · χωρίς hosting)
+Απλώς στείλε τον σύνδεσμο αυτού του repo στο **Claude, ChatGPT, Gemini, Antigravity** ή στον βοηθό που χρησιμοποιείς και πες:
 
-**Χωρίς Vercel, χωρίς GitHub, χωρίς API keys και χωρίς κόστος.** Η ίδια η Google φιλοξενεί τον ιδιωτικό σου πίνακα μέσα στο Sheet σου, με πρόσβαση μόνο από τον δικό σου Google λογαριασμό.
+> **Στήσε μου το https://github.com/vlasvar/YourOS-public**
 
-1. **Δημιούργησε το ιδιωτικό σου Sheet:** Κάνε εισαγωγή του [`templates/your-os-starter.v1.xlsx`](templates/your-os-starter.v1.xlsx) στο Google Sheets (**Αρχείο → Εισαγωγή → Μεταφόρτωση → Δημιουργία νέου υπολογιστικού φύλλου**) και κράτησέ το **Περιορισμένο (Restricted)**. Συμπλήρωσε όνομα και νόμισμα στην καρτέλα `Setup`.
-2. **Ενεργοποίησε τον ενσωματωμένο πίνακα (60 δευτερόλεπτα):** Ακολούθησε το [`apps-script/README.md`](apps-script/README.md) — επικόλλησε τα [`apps-script/Code.gs`](apps-script/Code.gs) και [`apps-script/Dashboard.html`](apps-script/Dashboard.html) στο **Επεκτάσεις → Apps Script** και κάνε **Ανάπτυξη → Εφαρμογή ιστού** (*Εκτέλεση ως: Εγώ*, *Πρόσβαση: Μόνο εγώ*). Αποθήκευσε το URL σε κινητό και υπολογιστή.
-3. **Σύνδεσε τον AI βοηθό σου:** Σύνδεσε το Google Drive/Sheets στο Claude, ChatGPT, Gemini ή Antigravity και στείλε το παρακάτω μήνυμα.
+*(Αν έχεις ήδη Google Sheet, πρόσθεσε: «Χρησιμοποίησε το υπάρχον Sheet μου: [όνομα ή σύνδεσμος]».)*
 
-#### Επιλογή 2 — Ζήτησε από τον AI βοηθό σου να το στήσει
+Ο βοηθός διαβάζει τα [`llms.txt`](llms.txt) και [`docs/install-prompt.md`](docs/install-prompt.md), παρακάμπτει κάθε τεχνική πολυπλοκότητα (Vercel, GitHub, API keys) και σε καθοδηγεί στα ελληνικά.
 
-Στείλε ένα από τα παρακάτω μηνύματα σε βοηθό με πρόσβαση στο Google Sheets:
+### Ή ενεργοποίησε μόνος σου τον ενσωματωμένο πίνακα (60 δευτερόλεπτα · χωρίς hosting)
 
-**Για νέο Sheet**
+**Χωρίς Vercel, χωρίς GitHub, χωρίς κατέβασμα `.xlsx`, χωρίς API keys.** Η ίδια η Google φιλοξενεί τον ιδιωτικό σου πίνακα μέσα στο Sheet σου, κλειδωμένο στον Google λογαριασμό σου:
 
-> Στήσε μου το δικό μου YourOS από αυτό το repo (https://github.com/vlasvar/YourOS-public). Διάβασε το README και ακολούθησε το docs/install-prompt.md. Δημιούργησε νέο ιδιωτικό Google Sheet από το πρότυπο, βοήθησέ με να ενεργοποιήσω τον ενσωματωμένο πίνακα Apps Script (ή ιδιωτικό πίνακα εδώ) χωρίς εκτέλεση κώδικα και μίλησέ μου στα ελληνικά.
-
-**Για υπάρχον Sheet**
-
-> Στήσε μου το δικό μου YourOS από αυτό το repo (https://github.com/vlasvar/YourOS-public). Διάβασε το README και ακολούθησε το docs/install-prompt.md. Χρησιμοποίησε το υπάρχον Google Sheet μου: [βάλε εδώ το όνομα ή τον σύνδεσμό του]. Βοήθησέ με να συνδέσω ιδιωτικό πίνακα μόνο για ανάγνωση (με το apps-script/ ή τα ιδιωτικά εργαλεία του χώρου) χωρίς εκτέλεση κώδικα και μίλησέ μου στα ελληνικά.
-
-Ο βοηθός ελέγχει ποιος έχει πρόσβαση στο Sheet πριν διαβάσει εγγραφές. Το [κενό πρότυπο](templates/your-os-starter.v1.xlsx), το [JSON του βιβλίου](templates/workbook-template.v1.json), ο [ενσωματωμένος πίνακας Apps Script](apps-script/) και οι [οδηγίες σχεδίασης](docs/dashboard-design.md) λειτουργούν χωρίς build και χωρίς εξωτερικό server.
+1. Άνοιξε το **[sheets.new](https://sheets.new)** *(ή το υπάρχον ιδιωτικό σου YourOS Sheet)* και κράτησέ το **Περιορισμένο (Restricted)**.
+2. Πάτησε **Επεκτάσεις → Apps Script**, επικόλλησε το [`apps-script/Code.gs`](https://raw.githubusercontent.com/vlasvar/YourOS-public/main/apps-script/Code.gs) και πρόσθεσε αρχείο HTML `Dashboard` (`Dashboard.html`) από το [`apps-script/Dashboard.html`](https://raw.githubusercontent.com/vlasvar/YourOS-public/main/apps-script/Dashboard.html).
+3. Πάτησε **Ανάπτυξη → Νέα ανάπτυξη → Εφαρμογή ιστού**, όρισε **Εκτέλεση ως: Εγώ** και **Ποιος έχει πρόσβαση: Μόνο εγώ**, και αποθήκευσε το URL σε κινητό και υπολογιστή.
+4. Σε κενό Sheet, το YourOS εμφανίζει **κάρτα ρύθμισης με 1 κλικ** που δημιουργεί αυτόματα και τις 14 καρτέλες και τα 11 named ranges. *(Αναλυτικές οδηγίες στο [`apps-script/README.md`](apps-script/README.md).)*
 
 ### Καθημερινή χρήση
 
@@ -102,11 +88,11 @@ The code, Apps Script dashboard, and workbook templates are available under the 
 ---
 
 <a id="demo"></a>
-## Local demo / Τοπική δοκιμή
+## Local demo & optional Next.js PWA / Τοπική δοκιμή
 
 Preview the standalone Apps Script dashboard directly by opening [`apps-script/Dashboard.html`](apps-script/Dashboard.html) in any browser (shows synthetic preview data locally; reads live data once deployed in Google Sheets).
 
-To run the optional Next.js reference app locally (Node.js 22+, synthetic demo mode):
+For power users who want to self-host the optional Next.js PWA in [`web/`](web/) (Node.js 22+, synthetic demo mode):
 
 ```sh
 cd web
@@ -130,4 +116,4 @@ Generate a `spreadsheets.create` payload locally without making network calls (f
 node scripts/workbook-template.mjs Alex 2026-12-01 2027-01-01 Europe/Athens > workbook.json
 ```
 
-[Contributor guide / Οδηγίες συνεισφοράς](AGENTS.md) · [Third-party notices / Άδειες τρίτων](THIRD_PARTY_NOTICES.md) · [Geist](web/src/app/fonts/LICENSE.txt)
+[AI installer guide (`llms.txt`)](llms.txt) · [Contributor guide](AGENTS.md) · [Third-party notices](THIRD_PARTY_NOTICES.md) · [Geist](web/src/app/fonts/LICENSE.txt)

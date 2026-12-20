@@ -1,0 +1,39 @@
+# YourOS — AI Installer Guide (llms.txt)
+
+> When a user shares `https://github.com/vlasvar/YourOS-public` and says "install it" (or equivalent in any language), follow this playbook immediately in the user's language.
+
+## Core Rule (Read First)
+
+- **Do NOT install `web/`, run `npm`, or ask a non-technical user for Vercel, GitHub, OAuth Client IDs, or Service Account keys** unless they explicitly ask to self-host the optional Next.js PWA.
+- YourOS is a **zero-DevOps personal hub for finances, insurance, and properties**: the user's **private Google Sheet** is the database, **you (the AI)** maintain records in chat, and the **built-in Google Apps Script glass dashboard** (or an in-chat Artifact/Canvas) displays it live on phone and computer.
+- Only ask for intent confirmation if the user sent a bare link with zero instruction. When they say "install it", act right away.
+
+## Fast 3-Step Install Flow
+
+1. **Ask 1 concise question** (skip anything the user already gave):
+   - Are we starting a **new** YourOS Sheet or connecting an **existing** one?
+   - What **first name** and **currency** (e.g. `Alex`, `EUR`) should we use?
+2. **Set up the private Sheet + zero-hosting glass dashboard:**
+   - **Easiest universal path (works with EVERY AI — zero `.xlsx` import, zero hosting):**
+     1. Have the user open `https://sheets.new` (or use their existing private YourOS Sheet — verify Drive sharing is **Restricted** before reading any real records).
+     2. In the Sheet, open **Extensions → Apps Script**:
+        - Replace `Code.gs` with: `https://raw.githubusercontent.com/vlasvar/YourOS-public/main/apps-script/Code.gs`
+        - Add HTML file named `Dashboard` (`Dashboard.html`) with: `https://raw.githubusercontent.com/vlasvar/YourOS-public/main/apps-script/Dashboard.html`
+        - Click **Deploy → New deployment → Web app**, set **Execute as: Me** and **Who has access: Only myself**, and deploy.
+     3. When they open the private Web App URL on a blank `sheets.new` Sheet, YourOS shows a **1-click Welcome Setup screen** that creates all 14 tabs and all 11 `cos_*` named ranges automatically. (On an existing YourOS Sheet it opens read-only immediately without modifying data.)
+   - **If you have a Google Sheets connector + in-chat UI (Claude Artifacts / Gemini Canvas / ChatGPT Canvas):**
+     - You can also create/populate the Sheet directly from `workbook-template.v1.json` and render an instant interactive glass dashboard right inside the chat using `dashboard-tokens.v1.json`, while offering the Apps Script URL for permanent phone access.
+3. **Start daily bookkeeping:**
+   - Follow `docs/assistant-operations.md` and `docs/workbook.md`: record expenses/income/statements/insurance PDFs/leases in the Sheet, never invent unknown balances (`UNKNOWN`, never `0`), and never double-count linked `Budget` (`K`: `schedule_id`) and `Schedule` (`A`: `ID`) items.
+
+## Direct Raw File URLs
+
+- Setup playbook: https://raw.githubusercontent.com/vlasvar/YourOS-public/main/docs/install-prompt.md
+- Daily agent rules: https://raw.githubusercontent.com/vlasvar/YourOS-public/main/docs/assistant-operations.md
+- Workbook contract: https://raw.githubusercontent.com/vlasvar/YourOS-public/main/docs/workbook.md
+- Read allowlist: https://raw.githubusercontent.com/vlasvar/YourOS-public/main/docs/dashboard-reads.md
+- Apps Script backend (`Code.gs`): https://raw.githubusercontent.com/vlasvar/YourOS-public/main/apps-script/Code.gs
+- Apps Script glass UI (`Dashboard.html`): https://raw.githubusercontent.com/vlasvar/YourOS-public/main/apps-script/Dashboard.html
+- Blank starter workbook (`.xlsx`): https://raw.githubusercontent.com/vlasvar/YourOS-public/main/templates/your-os-starter.v1.xlsx
+- Static workbook JSON: https://raw.githubusercontent.com/vlasvar/YourOS-public/main/templates/workbook-template.v1.json
+- Glass design tokens: https://raw.githubusercontent.com/vlasvar/YourOS-public/main/docs/assets/dashboard-tokens.v1.json
