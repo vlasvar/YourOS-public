@@ -4,8 +4,10 @@ Use the [versioned design tokens](assets/dashboard-tokens.v1.json) with these
 synthetic references. The dashboard can use the platform's own private UI.
 These assets open without running the app.
 
-- [Desktop dashboard screenshot](assets/your-os-demo-desktop.png)
-- [Mobile dashboard screenshot](assets/your-os-demo-mobile.png)
+- [Apps Script dashboard — desktop](assets/apps-script-desktop.png)
+- [Apps Script dashboard — mobile](assets/apps-script-mobile.png)
+- [Reference PWA — desktop](assets/your-os-demo-desktop.png)
+- [Reference PWA — mobile](assets/your-os-demo-mobile.png)
 
 Start with an owner header and clear cards for available cash, obligations
 and daily allowance. Use simple spending and budget charts with explicit

@@ -112,7 +112,7 @@ function IncomeDetail({ data, model }: { data: AnnualOutlook; model: YearModel }
     <div className={styles.sheetStack}>
       <ListGroup header="Regular income">
         <ListRow title="Salary · 12×" amount={formatEuro(data.salary * 12)} />
-        <ListRow title="27th receipt · 12×" amount={formatEuro(data.receipt27 * 12)} />
+        <ListRow title="Secondary income · 12×" amount={formatEuro(data.receipt27 * 12)} />
         <ListRow title="Car allowance · 12×" amount={formatEuro(data.allowance * 12)} />
       </ListGroup>
       <ListGroup header={`Extra annual receipts (estimate) · ${formatEuro(model.extrasAnnual)}`}>
@@ -308,7 +308,7 @@ export function YearScreen({ data }: { data: AnnualOutlook }) {
       <SectionHeader title="What I have calculated" />
       <ListGroup label="What I have calculated">
         <ListRow title="Salary" amount={`${formatEuro(data.salary)} / month`} />
-        <ListRow title="Regular 27th receipt" amount={`${formatEuro(data.receipt27)} / month`} />
+        <ListRow title="Recurring secondary income" amount={`${formatEuro(data.receipt27)} / month`} />
         <ListRow title="Car allowance" amount={`${formatEuro(data.allowance)} / month`} />
         <ListRow title="Fixed and transport" subtitle="before bills" amount={`${formatEuro(data.monthlyFixed)} / month`} />
       </ListGroup>

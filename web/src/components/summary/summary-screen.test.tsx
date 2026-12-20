@@ -190,7 +190,7 @@ describe("SummaryScreen", () => {
     expect(screen.getByText("€1.630,00")).toBeInTheDocument();
     // The plan remainder is not shown as "what I can spend"; the Sheet's per-day figure is.
     expect(screen.queryByText("€1.440,00")).not.toBeInTheDocument();
-    expect(screen.getByRole("progressbar", { name: "Level progress 2" })).toHaveAttribute("aria-valuenow", "0");
+    expect(screen.getByRole("progressbar", { name: "Emergency fund progress" })).toHaveAttribute("aria-valuenow", "0");
     expect(screen.getByText("there is no savings account yet")).toBeInTheDocument();
     expect(screen.getByText(/last instalment 13\/12\/2026/)).toBeInTheDocument();
     fireEvent.click(screen.getByRole("button", { name: /Paid \(1\)/ }));

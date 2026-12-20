@@ -197,8 +197,7 @@ describe("demo mode never reaches external services", () => {
 
   it("the Browse loaders (index, debts, documents listing) serve fixtures", async () => {
     const index = await loadBrowseIndex();
-    expect(Object.keys(index.summaries)).toHaveLength(8);
-    expect(index.summaries.nutrition.value).toMatch(/kcal$/);
+    expect(Object.keys(index.summaries)).toHaveLength(7);
     expect((await listDebts()).length).toBeGreaterThan(0);
     await expect(listStatementFiles()).resolves.toMatchObject({ status: "ok" });
     expectNothingExternal();

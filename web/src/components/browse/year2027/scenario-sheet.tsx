@@ -88,7 +88,7 @@ export function ScenarioSheet({ open, onClose, data, input, onChange, onReset, m
           <SelectField label="First cycle month" value={input.propertyStart} options={ENFIA_START_OPTIONS} onChange={set("propertyStart")} />
         </div>
         <p className={styles.hintText}>
-          In the current scenario: {model.taxMonths} instalments within 2027, about {formatEuro(model.enfiaInstallment)} each. This is
+          In the current scenario: {model.taxMonths} instalments within {data.year}, about {formatEuro(model.enfiaInstallment)} each. This is
           planning, not an official tax authority date.
         </p>
 
@@ -101,7 +101,7 @@ export function ScenarioSheet({ open, onClose, data, input, onChange, onReset, m
         />
 
         <p className={styles.formHead}>Bonus</p>
-        <NumberField label="Bonus June 2027 · planning amount €" value={input.bonusAmount} step={100} onChange={set("bonusAmount")} />
+        <NumberField label="Annual bonus · planning amount €" value={input.bonusAmount} step={100} onChange={set("bonusAmount")} />
         <Toggle label="Count the bonus in the annual scenario" checked={input.bonusEnabled} onChange={set("bonusEnabled")} />
 
         <div className={styles.result} aria-live="polite">

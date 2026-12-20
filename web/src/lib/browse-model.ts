@@ -344,9 +344,8 @@ export const BROWSE_CATEGORIES = [
   { id: "accounts", href: "/browse/accounts", title: "Money & accounts" },
   { id: "debt", href: "/browse/debt", title: "Loans & cards" },
   { id: "insurance", href: "/browse/insurance", title: "Insurance" },
-  { id: "goals", href: "/browse/goals", title: "Goals · Level 2" },
+  { id: "goals", href: "/browse/goals", title: "Goals" },
   { id: "investments", href: "/browse/investments", title: "Investments" },
-  { id: "nutrition", href: "/browse/nutrition", title: "Nutrition" },
   { id: "leases", href: "/browse/leases", title: "Property & leases" },
   { id: "documents", href: "/browse/documents", title: "Documents & statements" },
 ] as const;

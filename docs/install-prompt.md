@@ -17,10 +17,15 @@ or Apps Script. An install request alone does not grant that permission.
    connecting a dashboard if access is wider than intended or unknown.
 3. **Read setup facts.** Check [the selected Sheet's settings](setup.md#read-installation-settings)
    and ask only for missing, ambiguous or conflicting facts.
-4. **Build a private, read-only dashboard.** Use the [design kit](dashboard-design.md)
-   and [read allowlist](dashboard-reads.md). Verify access to both the page
-   and its data. Show the figures the Sheet supports and report unknown
-   values as unknown. The owner reports transactions and sends files to
+4. **Set up a private, read-only dashboard.** Prefer the container-bound
+   [Google Apps Script glass dashboard](../apps-script/README.md) (`apps-script/Code.gs`
+   + `apps-script/Dashboard.html`, deployed as *Execute as: Me*, *Who has access: Only myself*)
+   when the owner wants a live, cross-device private URL with zero external hosting.
+   Alternatively, use the workspace's private dashboard capability with the
+   [design kit](dashboard-design.md) and [read allowlist](dashboard-reads.md), or
+   render an on-demand in-chat snapshot if the workspace has no persistent private hosting.
+   Verify access to both the page and its data. Show the figures the Sheet supports and
+   report unknown values as unknown. The owner reports transactions and sends files to
    their personal agent, who updates the Sheet when authorized.
 5. **Verify and hand off.** Compare dashboard figures and dates with the
    allowed Sheet ranges. Verify that the owner can open the same dashboard on

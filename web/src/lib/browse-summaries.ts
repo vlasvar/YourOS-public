@@ -17,9 +17,8 @@ import type { AnnualOutlook } from "@/lib/finance/year-outlook";
 import type { CommandCenterSnapshot } from "@/lib/finance/types";
 import type { Iso } from "@/lib/insights/dates";
 import { investmentsModel, type PortfolioLogRow, type PortfolioPosition } from "@/lib/investments-model";
-import { nutritionModel, type NutritionMeal } from "@/lib/nutrition-model";
 import { propertiesModel, type PropertyRecord } from "@/lib/properties-model";
-import { euroFormat, numberFormat } from "@/lib/locale";
+import { euroFormat } from "@/lib/locale";
 
 const plural = (n: number, one: string, many: string) => `${n} ${n === 1 ? one : many}`;
 
@@ -34,12 +33,10 @@ export type BrowseSources = {
   debts: Nullable<DebtInput[]>;
   /** loadAnnualOutlook(); null when the read failed. */
   outlook: Nullable<AnnualOutlook>;
-  /** The daily register's Επίπεδο 2 progress; null when the read failed. */
+  /** The daily register's emergency-fund progress; null when the read failed. */
   level2: Nullable<LevelProgress>;
   portfolio: Nullable<{ positions: PortfolioPosition[]; log: PortfolioLogRow[] }>;
   properties: Nullable<PropertyRecord[]>;
-  /** Nutrition tab meals; null when the read failed. */
-  nutrition?: Nullable<NutritionMeal[]>;
   /** Latest statement day found in Drive; `ok: false` when the listing failed. */
   statements: Nullable<{ latest: Nullable<Iso> }>;
 };
@@ -50,7 +47,7 @@ export type BrowseSources = {
  */
 export function browseSummaries(sources: BrowseSources, today: Iso): Record<BrowseCategoryId, CategorySummary> {
   const unknown = (lead: string): CategorySummary => ({ lead, value: UNKNOWN_SUMMARY });
-  const { snapshot, debts, level2, portfolio, properties, statements, nutrition: meals = null } = sources;
+  const { snapshot, debts, level2, portfolio, properties, statements } = sources;
 
   let accounts = unknown("Liquidity");
   let insurance = unknown("Next renewal");
@@ -77,10 +74,10 @@ export function browseSummaries(sources: BrowseSources, today: Iso): Record<Brow
     };
   }
 
-  let goals = unknown("Level 2");
+  let goals = unknown("Emergency fund");
   if (level2 && level2.percent !== null) {
     goals = {
-      lead: level2.target !== null ? `Level 2 · ${euroShort(level2.saved)} of ${euroShort(level2.target)}` : "Level 2",
+      lead: level2.target !== null ? `Emergency fund · ${euroShort(level2.saved)} of ${euroShort(level2.target)}` : "Emergency fund",
       value: `${Math.round(level2.percent)}%`,
     };
   }
@@ -90,15 +87,6 @@ export function browseSummaries(sources: BrowseSources, today: Iso): Record<Brow
     const headline = investmentsModel(portfolio.positions, portfolio.log, today).headline;
     if (headline && headline.value !== null) {
       investments = { lead: `Portfolio value · ${dmy(headline.date)}`, value: euroFormat({ maximumFractionDigits: 0 }, "EUR").format(headline.value) };
-    }
-  }
-
-  let nutrition = unknown("Calories of the last day");
-  if (meals && meals.length) {
-    const latest = nutritionModel(meals).latest;
-    if (latest && latest.kcal.min !== null && latest.kcal.max !== null) {
-      const n = numberFormat( { maximumFractionDigits: 0 });
-      nutrition = { lead: `Calories · ${dmy(latest.date)}`, value: `${n.format(latest.kcal.min)}–${n.format(latest.kcal.max)} kcal` };
     }
   }
 
@@ -114,5 +102,5 @@ export function browseSummaries(sources: BrowseSources, today: Iso): Record<Brow
   let documents = unknown("Latest statement");
   if (statements && statements.latest) documents = { lead: "Latest statement", value: dmy(statements.latest) };
 
-  return { accounts, debt, insurance, goals, investments, nutrition, leases, documents };
+  return { accounts, debt, insurance, goals, investments, leases, documents };
 }

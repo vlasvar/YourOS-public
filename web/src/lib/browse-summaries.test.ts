@@ -3,8 +3,7 @@ import { describe, expect, it } from "vitest";
 import { browseSummaries, type BrowseSources } from "@/lib/browse-summaries";
 import { demoAnnualOutlook, demoFinanceTables } from "@/lib/finance/fixtures";
 import { buildSnapshot } from "@/lib/finance/selectors";
-import { demoNutritionMatrix, demoPortfolio } from "@/lib/insights/demo-fixtures";
-import { parseNutritionRows } from "@/lib/nutrition-model";
+import { demoPortfolio } from "@/lib/insights/demo-fixtures";
 import { demoProperties } from "@/lib/properties-fixtures";
 
 const TODAY = "2026-11-14";
@@ -21,7 +20,6 @@ const full = (): BrowseSources => ({
   portfolio: demoPortfolio(TODAY),
   properties: demoProperties(TODAY),
   statements: { latest: "2026-11-13" },
-  nutrition: parseNutritionRows(demoNutritionMatrix(TODAY)),
 });
 
 const none: BrowseSources = { snapshot: null, debts: null, outlook: null, level2: null, portfolio: null, properties: null, statements: null };
@@ -37,8 +35,6 @@ describe("browseSummaries", () => {
     expect(s.leases.lead).toContain("2 rented properties");
     expect(s.leases.value).toMatch(/700/);
     expect(s.insurance.value).toMatch(/^\d{2}\/\d{2}\/\d{4}$/);
-    expect(s.nutrition.lead).toBe("Calories · 14/11/2026");
-    expect(s.nutrition.value).toMatch(/^[\d.]+–[\d.]+ kcal$/);
   });
 
   it("a failed source blanks only its own row", () => {

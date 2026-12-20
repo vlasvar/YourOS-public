@@ -20,9 +20,8 @@ const CATEGORIES = [
   "Money & accounts",
   "Loans & cards",
   "Insurance",
-  "Goals · Level 2",
+  "Goals",
   "Investments",
-  "Nutrition",
   "Property & leases",
   "Documents & statements",
 ];

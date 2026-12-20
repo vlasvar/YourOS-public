@@ -403,13 +403,13 @@ export function SummaryScreen({ data }: { data: SummaryData }) {
     level2: (
         <PinnedCard
           id="pin-level2"
-          label="Level 2"
+          label="Emergency fund"
           color="goal"
           icon={<WalletIcon />}
-          when="Stability"
+          when="Reserve"
           value={l2.percent == null ? null : `${l2.percent}%`}
           note={`${formatEuro(l2.saved)} of ${formatEuro(l2.target)}`}
-          visual={<Ring color="goal" progress={l2.percent == null ? null : 1 - l2.percent / 100} label={`Level 2: ${l2.percent ?? "—"}% of the target`} />}
+          visual={<Ring color="goal" progress={l2.percent == null ? null : 1 - l2.percent / 100} label={`Emergency fund: ${l2.percent ?? "—"}% of the target`} />}
           href={routeHref("/browse/goals")}
         />
     ),
@@ -548,7 +548,7 @@ export function SummaryScreen({ data }: { data: SummaryData }) {
         <ListRow title="What I need to cover" subtitle="Paid at the actual amount, unpaid at the budgeted amount" amount={picture.essential} />
       </ListGroup>
 
-      <SectionHeader title="Level 2 · Stability" detail={l2.percent == null ? "—" : `${l2.percent}%`} />
+      <SectionHeader title="Emergency fund" detail={l2.percent == null ? "—" : `${l2.percent}%`} />
       <section className="glass glass-card" aria-label="Emergency savings">
         <span style={{ fontSize: 18, fontWeight: 600, color: "var(--c-goal)" }}>Emergency savings</span>
         <p className={styles.small}>
@@ -558,7 +558,7 @@ export function SummaryScreen({ data }: { data: SummaryData }) {
           <span className={styles.l2Value}>{formatEuro(l2.saved)}</span>
           <span className={styles.l2Target}>target {formatEuro(l2.target)}</span>
         </div>
-        <div className={styles.progress} role="progressbar" aria-label="Level progress 2" aria-valuemin={0} aria-valuemax={100} aria-valuenow={l2.percent ?? undefined} aria-valuetext={l2.percent == null ? "Unknown" : `${l2.percent}%`}>
+        <div className={styles.progress} role="progressbar" aria-label="Emergency fund progress" aria-valuemin={0} aria-valuemax={100} aria-valuenow={l2.percent ?? undefined} aria-valuetext={l2.percent == null ? "Unknown" : `${l2.percent}%`}>
           <div style={{ width: `${l2.percent ?? 0}%` }} />
         </div>
         <p className={styles.small}>Remaining {formatEuro(l2.remaining)}</p>

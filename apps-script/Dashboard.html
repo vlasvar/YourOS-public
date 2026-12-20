@@ -1,0 +1,1346 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>YourOS</title>
+  <style>
+    :root {
+      --sys: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Segoe UI", Roboto, system-ui, sans-serif;
+      --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      --rad: 26px;
+      --rad-sheet: 30px;
+      --rad-row: 14px;
+      --tabbar-h: 62px;
+      --c-cash: #30c262;
+      --c-day: #3d8bff;
+      --c-spend: #ff7a1a;
+      --c-bills: #ff9f0a;
+      --c-health: #ff4f5e;
+      --c-home: #e0b400;
+      --c-debt: #5e5ce6;
+      --c-doc: #22b8b0;
+      --c-goal: #00c7be;
+      --c-muted: #8e8e93;
+      --glow-magenta: rgba(122, 47, 98, 0.22);
+      --glow-indigo: rgba(60, 63, 154, 0.22);
+      --glow-violet: rgba(74, 42, 106, 0.16);
+      --bg: #f2f2f7;
+      --panel: #ffffff;
+      --fg: #1c1c1e;
+      --fg-2: #6e6e73;
+      --ok: #248a3d;
+      --warn: #b25000;
+      --bad: #d70015;
+      color-scheme: light;
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root:not([data-theme="light"]) {
+        --bg: #000000;
+        --panel: #1c1c1e;
+        --fg: #f2f2f7;
+        --fg-2: #98989d;
+        --ok: #30d158;
+        --warn: #ff9f0a;
+        --bad: #ff453a;
+        --glow-magenta: rgba(122, 47, 98, 0.42);
+        --glow-indigo: rgba(60, 63, 154, 0.42);
+        --glow-violet: rgba(74, 42, 106, 0.34);
+        color-scheme: dark;
+      }
+    }
+
+    :root[data-theme="dark"] {
+      --bg: #000000;
+      --panel: #1c1c1e;
+      --fg: #f2f2f7;
+      --fg-2: #98989d;
+      --ok: #30d158;
+      --warn: #ff9f0a;
+      --bad: #ff453a;
+      --glow-magenta: rgba(122, 47, 98, 0.42);
+      --glow-indigo: rgba(60, 63, 154, 0.42);
+      --glow-violet: rgba(74, 42, 106, 0.34);
+      color-scheme: dark;
+    }
+
+    :root, [data-theme] {
+      --glass-fill: color-mix(in srgb, var(--panel) 74%, transparent);
+      --side-fill: color-mix(in srgb, var(--panel) 84%, transparent);
+      --edge: color-mix(in srgb, var(--fg) 9%, transparent);
+      --hi: color-mix(in srgb, #ffffff 12%, transparent);
+      --fill-1: color-mix(in srgb, var(--fg) 6%, transparent);
+      --fill-2: color-mix(in srgb, var(--fg) 11%, transparent);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body { margin: 0; padding: 0; min-width: 320px; }
+    body {
+      font-family: var(--sys);
+      background: var(--bg);
+      color: var(--fg);
+      -webkit-font-smoothing: antialiased;
+      line-height: 1.45;
+      overflow-x: hidden;
+    }
+
+    .ambient {
+      position: fixed;
+      inset: 0 0 auto 0;
+      height: 360px;
+      z-index: -1;
+      pointer-events: none;
+      background:
+        radial-gradient(64% 120% at 14% 0%, #7a2f62 0%, transparent 72%),
+        radial-gradient(68% 120% at 86% 0%, #3c3f9a 0%, transparent 74%),
+        linear-gradient(180deg, #4a2a6a 0%, color-mix(in srgb, #4a2a6a 42%, var(--bg)) 56%, var(--bg) 100%);
+      opacity: 0.92;
+    }
+
+    @media (min-width: 900px) {
+      .ambient { left: 260px; }
+    }
+
+    .shell {
+      display: grid;
+      grid-template-columns: 1fr;
+      min-height: 100vh;
+    }
+
+    /* Desktop sidebar */
+    .sidebar {
+      display: none;
+    }
+
+    @media (min-width: 900px) {
+      .shell {
+        grid-template-columns: 260px minmax(0, 1fr);
+      }
+      .sidebar {
+        display: flex;
+        flex-direction: column;
+        gap: 18px;
+        position: sticky;
+        top: 0;
+        height: 100vh;
+        padding: 24px 16px;
+        background: var(--side-fill);
+        border-right: 1px solid var(--edge);
+        -webkit-backdrop-filter: blur(26px) saturate(170%);
+        backdrop-filter: blur(26px) saturate(170%);
+      }
+      .tabbar { display: none !important; }
+      .main { padding: 28px 34px 48px !important; }
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 6px 10px;
+    }
+    .avatar {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.22);
+      border: 1px solid rgba(255, 255, 255, 0.26);
+      color: #fff;
+      font-weight: 700;
+      font-size: 16px;
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+      letter-spacing: 0.02em;
+    }
+    .sidebar .avatar {
+      background: linear-gradient(135deg, #7a2f62, #3c3f9a);
+      border: 0;
+      width: 40px;
+      height: 40px;
+      font-size: 15px;
+    }
+    .brand-title { font-weight: 700; font-size: 16px; letter-spacing: -0.02em; }
+    .brand-sub { font-size: 12px; color: var(--fg-2); }
+
+    .nav-list {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      flex: 1;
+    }
+    .nav-btn {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      width: 100%;
+      border: 0;
+      background: transparent;
+      color: var(--fg);
+      font: inherit;
+      font-size: 14px;
+      font-weight: 500;
+      padding: 10px 12px;
+      border-radius: 14px;
+      cursor: pointer;
+      text-align: left;
+      transition: background 140ms ease;
+    }
+    .nav-btn:hover { background: var(--fill-1); }
+    .nav-btn[aria-current="page"] {
+      background: var(--fill-2);
+      font-weight: 600;
+    }
+    .nav-icon {
+      width: 28px;
+      height: 28px;
+      border-radius: 9px;
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+      color: #fff;
+    }
+
+    .sidebar-foot {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      padding-top: 12px;
+      border-top: 1px solid var(--edge);
+    }
+
+    .main {
+      width: 100%;
+      max-width: 1040px;
+      margin: 0 auto;
+      padding: 20px 16px calc(var(--tabbar-h) + 28px + env(safe-area-inset-bottom, 0px));
+    }
+
+    /* Mobile bottom tab bar */
+    .tabbar {
+      position: fixed;
+      left: 12px;
+      right: 12px;
+      bottom: calc(10px + env(safe-area-inset-bottom, 0px));
+      height: var(--tabbar-h);
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      align-items: center;
+      padding: 4px 6px;
+      border-radius: 24px;
+      background: var(--side-fill);
+      border: 1px solid var(--edge);
+      box-shadow: inset 0 1px 0 var(--hi), 0 8px 30px rgba(0, 0, 0, 0.14);
+      -webkit-backdrop-filter: blur(26px) saturate(180%);
+      backdrop-filter: blur(26px) saturate(180%);
+      z-index: 40;
+    }
+    .tab-btn {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 3px;
+      border: 0;
+      background: transparent;
+      color: var(--fg-2);
+      font: inherit;
+      font-size: 10px;
+      font-weight: 600;
+      padding: 6px 2px;
+      border-radius: 16px;
+      cursor: pointer;
+    }
+    .tab-btn[aria-current="page"] {
+      color: var(--c-day);
+      background: var(--fill-1);
+    }
+
+    /* Glass primitives */
+    .glass {
+      background: var(--glass-fill);
+      border: 1px solid var(--edge);
+      border-radius: var(--rad);
+      box-shadow: inset 0 1px 0 var(--hi);
+      -webkit-backdrop-filter: blur(26px) saturate(170%);
+      backdrop-filter: blur(26px) saturate(170%);
+      min-width: 0;
+    }
+    .card { padding: 18px 20px; }
+
+    /* Hero */
+    .hero {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 14px;
+      margin-bottom: 20px;
+      color: #ffffff;
+    }
+    .hero-left { display: flex; align-items: center; gap: 14px; min-width: 0; }
+    .hero h1 {
+      margin: 0;
+      font-size: clamp(24px, 4vw, 32px);
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      line-height: 1.1;
+      color: #ffffff;
+    }
+    .hero-meta {
+      margin-top: 4px;
+      font-size: 13px;
+      color: #f0a8d8;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px 10px;
+      align-items: center;
+    }
+    .hero-meta span:last-child { color: rgba(255, 255, 255, 0.78); }
+    .hero-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .hero .btn {
+      background: rgba(255, 255, 255, 0.16);
+      border-color: rgba(255, 255, 255, 0.24);
+      color: #ffffff;
+    }
+    .hero .btn:hover { background: rgba(255, 255, 255, 0.26); }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      border: 1px solid var(--edge);
+      background: var(--glass-fill);
+      color: var(--fg);
+      font: inherit;
+      font-size: 13px;
+      font-weight: 600;
+      padding: 8px 13px;
+      border-radius: 999px;
+      cursor: pointer;
+      -webkit-backdrop-filter: blur(18px);
+      backdrop-filter: blur(18px);
+      transition: background 140ms ease, transform 100ms ease;
+    }
+    .btn:hover { background: var(--fill-2); }
+    .btn:active { transform: scale(0.97); }
+    .btn:disabled { opacity: 0.55; cursor: wait; }
+
+    .banner {
+      display: block;
+      padding: 12px 16px;
+      border-radius: 18px;
+      margin-bottom: 16px;
+      font-size: 13px;
+      line-height: 1.45;
+      border: 1px solid var(--edge);
+      background: var(--glass-fill);
+    }
+    .banner-info { border-color: color-mix(in srgb, var(--c-day) 35%, transparent); }
+    .banner-warn { border-color: color-mix(in srgb, var(--c-bills) 45%, transparent); }
+
+    /* KPI grid */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+    @media (min-width: 720px) {
+      .kpi-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; }
+    }
+    .kpi-grid-3 {
+      display: grid;
+      grid-template-columns: repeat(1, minmax(0, 1fr));
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+    @media (min-width: 600px) {
+      .kpi-grid-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+    }
+
+    .kpi {
+      padding: 16px 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .kpi-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--fg-2);
+    }
+    .kpi-dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      flex-shrink: 0;
+    }
+    .kpi-val {
+      font-size: clamp(22px, 3vw, 28px);
+      font-weight: 700;
+      letter-spacing: -0.025em;
+      font-variant-numeric: tabular-nums;
+      line-height: 1.15;
+    }
+    .kpi-note {
+      font-size: 12px;
+      color: var(--fg-2);
+    }
+
+    /* Sections & Lists */
+    .section-head {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 10px;
+      margin: 22px 4px 10px;
+    }
+    .section-head h2 {
+      margin: 0;
+      font-size: 17px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+    }
+    .section-detail {
+      font-size: 13px;
+      color: var(--fg-2);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .duo {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 14px;
+    }
+    @media (min-width: 780px) {
+      .duo { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+
+    .list {
+      padding: 6px 8px;
+      display: flex;
+      flex-direction: column;
+    }
+    .row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 11px 12px;
+      border-radius: var(--rad-row);
+      text-decoration: none;
+      color: inherit;
+      border: 0;
+      background: transparent;
+      width: 100%;
+      font: inherit;
+      text-align: left;
+    }
+    .row + .row { border-top: 1px solid var(--edge); border-top-left-radius: 0; border-top-right-radius: 0; }
+    .row-clickable { cursor: pointer; transition: background 120ms ease; }
+    .row-clickable:hover { background: var(--fill-1); }
+
+    .row-main { min-width: 0; flex: 1; }
+    .row-title {
+      font-size: 14px;
+      font-weight: 600;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+    .row-sub {
+      margin-top: 2px;
+      font-size: 12px;
+      color: var(--fg-2);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+    }
+    .row-amt {
+      font-size: 14px;
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+      text-align: right;
+    }
+    .amt-in { color: var(--ok); }
+    .amt-neg { color: var(--bad); }
+
+    .chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      font-size: 11px;
+      font-weight: 600;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: var(--fill-1);
+      color: var(--fg-2);
+      white-space: nowrap;
+    }
+    .chip-ok { background: color-mix(in srgb, var(--ok) 15%, transparent); color: var(--ok); }
+    .chip-warn { background: color-mix(in srgb, var(--warn) 16%, transparent); color: var(--warn); }
+    .chip-bad { background: color-mix(in srgb, var(--bad) 15%, transparent); color: var(--bad); }
+    .chip-day { background: color-mix(in srgb, var(--c-day) 15%, transparent); color: var(--c-day); }
+
+    /* Bar charts */
+    .bars-wrap {
+      display: flex;
+      align-items: flex-end;
+      gap: 6px;
+      height: 116px;
+      padding-top: 12px;
+    }
+    .bar-col {
+      flex: 1;
+      min-width: 0;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 6px;
+    }
+    .bar-track {
+      width: 100%;
+      max-width: 28px;
+      flex: 1;
+      display: flex;
+      align-items: flex-end;
+    }
+    .bar-fill {
+      width: 100%;
+      border-radius: 7px 7px 3px 3px;
+      background: linear-gradient(180deg, var(--c-spend), color-mix(in srgb, var(--c-spend) 65%, var(--c-bills)));
+      min-height: 4px;
+      transition: height 240ms ease;
+    }
+    .bar-lbl {
+      font-size: 10px;
+      color: var(--fg-2);
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+
+    .cat-list { display: flex; flex-direction: column; gap: 11px; }
+    .cat-item { display: flex; flex-direction: column; gap: 5px; }
+    .cat-top {
+      display: flex;
+      justify-content: space-between;
+      font-size: 13px;
+      font-weight: 600;
+      font-variant-numeric: tabular-nums;
+    }
+    .cat-track {
+      height: 8px;
+      border-radius: 999px;
+      background: var(--fill-1);
+      overflow: hidden;
+    }
+    .cat-fill {
+      height: 100%;
+      border-radius: 999px;
+      background: var(--c-day);
+    }
+
+    /* Empty & Loading */
+    .empty {
+      padding: 28px 20px;
+      text-align: center;
+      color: var(--fg-2);
+      font-size: 14px;
+    }
+    .empty strong { display: block; color: var(--fg); font-size: 15px; margin-bottom: 6px; }
+
+    .skeleton {
+      height: 18px;
+      border-radius: 8px;
+      background: var(--fill-1);
+      animation: pulse 1.3s ease-in-out infinite;
+    }
+    @keyframes pulse { 0%, 100% { opacity: 0.45; } 50% { opacity: 0.9; } }
+
+    /* Detail Sheet Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.48);
+      -webkit-backdrop-filter: blur(8px);
+      backdrop-filter: blur(8px);
+      display: none;
+      align-items: flex-end;
+      justify-content: center;
+      z-index: 80;
+      padding: 12px;
+    }
+    .modal-backdrop.open { display: flex; }
+    @media (min-width: 640px) {
+      .modal-backdrop { align-items: center; }
+    }
+    .modal {
+      width: 100%;
+      max-width: 540px;
+      max-height: 86vh;
+      overflow-y: auto;
+      background: var(--panel);
+      border: 1px solid var(--edge);
+      border-radius: var(--rad-sheet);
+      padding: 22px 22px 24px;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.35);
+    }
+    .modal-head {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+    .modal-title { margin: 0; font-size: 19px; font-weight: 700; letter-spacing: -0.02em; }
+    .modal-sub { margin: 4px 0 0; font-size: 13px; color: var(--fg-2); }
+    .kv-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 0;
+      border-top: 1px solid var(--edge);
+    }
+    .kv-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 14px;
+      padding: 10px 2px;
+      border-bottom: 1px solid var(--edge);
+      font-size: 13px;
+    }
+    .kv-row dt { color: var(--fg-2); flex-shrink: 0; }
+    .kv-row dd {
+      margin: 0;
+      font-weight: 600;
+      text-align: right;
+      word-break: break-word;
+      font-variant-numeric: tabular-nums;
+    }
+    .link {
+      color: var(--c-day);
+      text-decoration: none;
+      font-weight: 600;
+    }
+    .link:hover { text-decoration: underline; }
+
+    .note-box {
+      margin-top: 14px;
+      padding: 12px 14px;
+      border-radius: 14px;
+      background: var(--fill-1);
+      font-size: 13px;
+      color: var(--fg-2);
+    }
+  </style>
+</head>
+<body>
+  <div class="ambient" aria-hidden="true"></div>
+  <div class="shell">
+    <aside class="sidebar" aria-label="Primary navigation">
+      <div class="brand">
+        <div class="avatar" id="sideAvatar">YO</div>
+        <div>
+          <div class="brand-title" id="sideAppName">YourOS</div>
+          <div class="brand-sub" id="sideSub">Private Sheet Dashboard</div>
+        </div>
+      </div>
+      <nav class="nav-list" id="sideNav"></nav>
+      <div class="sidebar-foot">
+        <button type="button" class="btn" id="sideRefreshBtn">Refresh from Sheet</button>
+        <button type="button" class="btn" id="sideThemeBtn">Theme: Auto</button>
+      </div>
+    </aside>
+
+    <main class="main" id="main" aria-live="polite">
+      <div class="glass card">
+        <div class="skeleton" style="width: 45%; height: 28px; margin-bottom: 12px;"></div>
+        <div class="skeleton" style="width: 72%; margin-bottom: 18px;"></div>
+        <div class="kpi-grid">
+          <div class="glass kpi"><div class="skeleton" style="width:60%"></div><div class="skeleton" style="height:28px"></div></div>
+          <div class="glass kpi"><div class="skeleton" style="width:60%"></div><div class="skeleton" style="height:28px"></div></div>
+          <div class="glass kpi"><div class="skeleton" style="width:60%"></div><div class="skeleton" style="height:28px"></div></div>
+          <div class="glass kpi"><div class="skeleton" style="width:60%"></div><div class="skeleton" style="height:28px"></div></div>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <nav class="tabbar" id="mobileNav" aria-label="Bottom navigation"></nav>
+
+  <div class="modal-backdrop" id="modalBackdrop" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal">
+      <div class="modal-head">
+        <div>
+          <h2 class="modal-title" id="modalTitle"></h2>
+          <p class="modal-sub" id="modalSub"></p>
+        </div>
+        <button type="button" class="btn" id="modalCloseBtn" aria-label="Close">Close</button>
+      </div>
+      <dl class="kv-grid" id="modalFields"></dl>
+      <div id="modalExtra"></div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      var NAV_ITEMS = [
+        { id: 'summary', label: 'Summary', color: 'var(--c-day)', icon: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V21h14V9.5"/></svg>' },
+        { id: 'spending', label: 'Spending', color: 'var(--c-spend)', icon: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="M7 16v-4"/><path d="M12 16V8"/><path d="M17 16v-6"/></svg>' },
+        { id: 'obligations', label: 'Bills & Cash', shortLabel: 'Bills', color: 'var(--c-bills)', icon: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="3"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>' },
+        { id: 'insurance', label: 'Insurance', color: 'var(--c-health)', icon: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 4 7v6c0 5 3.5 7.5 8 8 4.5-.5 8-3 8-8V7l-8-4Z"/><path d="m9 12 2 2 4-4"/></svg>' },
+        { id: 'properties', label: 'Properties', color: 'var(--c-home)', icon: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M9 7h1M14 7h1M9 11h1M14 11h1M9 21v-4h6v4"/></svg>' },
+      ];
+
+      var state = {
+        tab: 'summary',
+        data: null,
+        error: null,
+        loading: true,
+        isPreview: false,
+        theme: loadTheme(),
+      };
+
+      function loadTheme() {
+        try { return localStorage.getItem('youros_theme') || 'auto'; } catch (e) { return 'auto'; }
+      }
+
+      function applyTheme(mode) {
+        state.theme = mode;
+        var root = document.documentElement;
+        if (mode === 'light' || mode === 'dark') root.setAttribute('data-theme', mode);
+        else root.removeAttribute('data-theme');
+        try { localStorage.setItem('youros_theme', mode); } catch (e) {}
+        var label = 'Theme: ' + (mode === 'auto' ? 'Auto' : mode === 'dark' ? 'Dark' : 'Light');
+        var sb = document.getElementById('sideThemeBtn');
+        if (sb) sb.textContent = label;
+      }
+
+      function cycleTheme() {
+        var next = state.theme === 'auto' ? 'dark' : state.theme === 'dark' ? 'light' : 'auto';
+        applyTheme(next);
+        render();
+      }
+
+      function esc(v) {
+        return String(v == null ? '' : v)
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;')
+          .replace(/'/g, '&#39;');
+      }
+
+      function fmtMoney(n) {
+        if (n === null || n === undefined || !isFinite(n)) return '—';
+        var meta = (state.data && state.data.meta) || {};
+        var currency = meta.currency || 'EUR';
+        var locale = meta.locale || 'en-GB';
+        try {
+          return new Intl.NumberFormat(locale, { style: 'currency', currency: currency, maximumFractionDigits: 2 }).format(n);
+        } catch (e) {
+          return n.toFixed(2) + ' ' + currency;
+        }
+      }
+
+      function fmtDate(iso) {
+        if (!iso) return '—';
+        if (/^\d{4}-\d{2}-\d{2}$/.test(iso)) {
+          return iso.slice(8, 10) + '/' + iso.slice(5, 7) + '/' + iso.slice(0, 4);
+        }
+        return iso;
+      }
+
+      function fmtShortDate(iso) {
+        if (!iso) return '—';
+        if (/^\d{4}-\d{2}-\d{2}$/.test(iso)) {
+          return iso.slice(8, 10) + '/' + iso.slice(5, 7);
+        }
+        return iso;
+      }
+
+      function initialsOf(name) {
+        var parts = String(name || 'YO').trim().split(/\s+/).filter(Boolean);
+        if (!parts.length) return 'YO';
+        return parts.length === 1 ? parts[0].slice(0, 2).toUpperCase() : (parts[0][0] + parts[1][0]).toUpperCase();
+      }
+
+      function renderNav() {
+        var side = document.getElementById('sideNav');
+        var mob = document.getElementById('mobileNav');
+        side.innerHTML = NAV_ITEMS.map(function (item) {
+          var active = state.tab === item.id;
+          return '<button type="button" class="nav-btn" data-tab="' + item.id + '"' + (active ? ' aria-current="page"' : '') + '>' +
+            '<span class="nav-icon" style="background:' + item.color + '">' + item.icon + '</span>' +
+            '<span>' + esc(item.label) + '</span></button>';
+        }).join('');
+
+        mob.innerHTML = NAV_ITEMS.map(function (item) {
+          var active = state.tab === item.id;
+          return '<button type="button" class="tab-btn" data-tab="' + item.id + '"' + (active ? ' aria-current="page"' : '') + '>' +
+            item.icon + '<span>' + esc(item.shortLabel || item.label) + '</span></button>';
+        }).join('');
+
+        document.querySelectorAll('[data-tab]').forEach(function (el) {
+          el.addEventListener('click', function () {
+            state.tab = el.getAttribute('data-tab');
+            renderNav();
+            render();
+            window.scrollTo({ top: 0, behavior: 'instant' });
+          });
+        });
+      }
+
+      function renderHero(title, subtitle) {
+        var meta = state.data.meta;
+        var today = state.data.today;
+        var updated = today.lastUpdate ? 'Agent update: ' + esc(today.lastUpdate) : 'No agent update recorded yet';
+        var cycle = today.cycleStart && today.cycleEnd
+          ? 'Cycle ' + fmtShortDate(today.cycleStart) + ' – ' + fmtShortDate(today.cycleEnd)
+          : 'No active pay cycle';
+        var themeLabel = state.theme === 'auto' ? 'Auto' : state.theme === 'dark' ? 'Dark' : 'Light';
+
+        return '<header class="hero">' +
+          '<div class="hero-left">' +
+            '<div class="avatar">' + esc(initialsOf(meta.displayName)) + '</div>' +
+            '<div>' +
+              '<h1>' + esc(title) + '</h1>' +
+              '<div class="hero-meta">' +
+                '<span>' + esc(subtitle || cycle) + '</span>' +
+                '<span>·</span>' +
+                '<span>' + updated + '</span>' +
+              '</div>' +
+            '</div>' +
+          '</div>' +
+          '<div class="hero-actions">' +
+            '<button type="button" class="btn" id="topRefreshBtn"' + (state.loading ? ' disabled' : '') + '>' + (state.loading ? 'Refreshing…' : 'Refresh') + '</button>' +
+            '<button type="button" class="btn" id="topThemeBtn">' + esc(themeLabel) + '</button>' +
+          '</div>' +
+        '</header>';
+      }
+
+      function renderBanners() {
+        var html = '';
+        if (state.isPreview) {
+          html += '<div class="banner banner-info"><strong>Local synthetic preview.</strong>&nbsp;Deploy this file inside Google Sheets Apps Script (Execute as: Me, Access: Only myself) to read your private Sheet live.</div>';
+        }
+        var meta = state.data.meta;
+        if (meta.warnings && meta.warnings.length) {
+          html += '<div class="banner banner-warn"><strong>Workbook check:</strong>&nbsp;' + esc(meta.warnings.join(' · ')) + '</div>';
+        }
+        if (meta.isEmpty) {
+          html += '<div class="banner banner-info"><div><strong>Your Sheet is connected and ready.</strong><br/>Tell your AI assistant your current balances, upcoming bills, insurance policies, or properties—then tap <strong>Refresh</strong>.</div></div>';
+        }
+        return html;
+      }
+
+      function renderSummary() {
+        var d = state.data;
+        var t = d.today;
+        var daysNote = t.daysLeft ? t.daysLeft + ' days until payday' : 'Set cycle dates on Today';
+        var freeColor = t.free !== null && t.free < 0 ? 'amt-neg' : '';
+
+        var kpis = '<section class="kpi-grid" aria-label="Key financial figures">' +
+          '<div class="glass kpi"><div class="kpi-head"><span>Available cash</span><span class="kpi-dot" style="background:var(--c-cash)"></span></div><div class="kpi-val">' + esc(fmtMoney(t.cashNow)) + '</div><div class="kpi-note">Total included accounts</div></div>' +
+          '<div class="glass kpi"><div class="kpi-head"><span>Due until payday</span><span class="kpi-dot" style="background:var(--c-bills)"></span></div><div class="kpi-val">' + esc(fmtMoney(t.toPay)) + '</div><div class="kpi-note">' + esc(d.obligations.openCount + ' open · ' + d.obligations.paidCount + ' paid') + '</div></div>' +
+          '<div class="glass kpi"><div class="kpi-head"><span>Free to spend</span><span class="kpi-dot" style="background:var(--c-day)"></span></div><div class="kpi-val ' + freeColor + '">' + esc(fmtMoney(t.free)) + '</div><div class="kpi-note">' + (t.holdback !== null ? 'After ' + esc(fmtMoney(t.holdback)) + ' holdback' : 'Holdback: —') + '</div></div>' +
+          '<div class="glass kpi"><div class="kpi-head"><span>Daily allowance</span><span class="kpi-dot" style="background:var(--c-goal)"></span></div><div class="kpi-val">' + esc(fmtMoney(t.perDay)) + '</div><div class="kpi-note">' + esc(daysNote) + '</div></div>' +
+        '</section>';
+
+        // 14-day spending bars
+        var series = d.spending.dailySeries || [];
+        var maxDay = series.reduce(function (m, r) { return Math.max(m, r.total); }, 0) || 1;
+        var chartInner = series.length
+          ? '<div class="bars-wrap" aria-label="Daily spending chart">' + series.map(function (pt) {
+              var pct = Math.max(5, Math.round((pt.total / maxDay) * 100));
+              return '<div class="bar-col" title="' + esc(fmtDate(pt.date) + ': ' + fmtMoney(pt.total)) + '">' +
+                '<div class="bar-track"><div class="bar-fill" style="height:' + pct + '%"></div></div>' +
+                '<div class="bar-lbl">' + esc(pt.date.slice(8, 10)) + '</div></div>';
+            }).join('') + '</div>'
+          : '<div class="empty"><strong>No spending logged yet</strong>Tell your assistant when you spend money to see daily trends.</div>';
+
+        var openBills = (d.obligations.items || []).filter(function (i) { return !i.paid; }).slice(0, 5);
+        var billsInner = openBills.length
+          ? '<div class="list">' + openBills.map(function (b) {
+              return '<div class="row"><div class="row-main"><div class="row-title">' + esc(b.name) + '</div><div class="row-sub"><span>Due ' + esc(fmtDate(b.dueDate)) + '</span><span class="chip chip-warn">' + esc(b.status) + '</span></div></div><div class="row-amt">' + esc(fmtMoney(b.amount)) + '</div></div>';
+            }).join('') + '</div>'
+          : '<div class="empty"><strong>No unpaid bills this cycle</strong>Upcoming obligations from Schedule and Budget appear here.</div>';
+
+        var insNext = d.insurance.nextRenewal;
+        var propNext = d.properties.nextLeaseEnd;
+        var overviewCards = '<div class="section-head"><h2>Life Admin Overview</h2><span class="section-detail">Insurance &amp; Properties</span></div>' +
+          '<div class="duo">' +
+            '<div class="glass card">' +
+              '<div class="kpi-head"><span>Insurance</span><span class="kpi-dot" style="background:var(--c-health)"></span></div>' +
+              '<div class="kpi-val" style="margin:6px 0 4px">' + esc(fmtMoney(d.insurance.annualTotal)) + ' <span style="font-size:13px;font-weight:500;color:var(--fg-2)">/ yr</span></div>' +
+              '<div class="kpi-note">' + esc(d.insurance.activeCount + ' active policies' + (insNext ? ' · Next renewal ' + fmtDate(insNext.date) + ' (' + insNext.name + ')' : '')) + '</div>' +
+            '</div>' +
+            '<div class="glass card">' +
+              '<div class="kpi-head"><span>Properties</span><span class="kpi-dot" style="background:var(--c-home)"></span></div>' +
+              '<div class="kpi-val" style="margin:6px 0 4px">' + esc(d.properties.rows.length + ' tracked') + '</div>' +
+              '<div class="kpi-note">' + esc(d.properties.rentedCount + ' rented' + (d.properties.ownerMonthlyRent ? ' · ' + fmtMoney(d.properties.ownerMonthlyRent) + '/mo your income' : '') + (propNext ? ' · Lease ends ' + fmtDate(propNext.date) : '')) + '</div>' +
+            '</div>' +
+          '</div>';
+
+        var noteCard = t.lastNote
+          ? '<div class="note-box"><strong>Latest assistant note:</strong> ' + esc(t.lastNote) + '</div>'
+          : '';
+
+        return renderHero(d.meta.appName) + renderBanners() + kpis +
+          '<div class="duo">' +
+            '<section class="glass card"><div class="section-head" style="margin:0 0 8px"><h2>Daily Spending</h2><span class="section-detail">' + esc(fmtMoney(d.spending.cycleSpent)) + ' this cycle</span></div>' + chartInner + '</section>' +
+            '<section class="glass card"><div class="section-head" style="margin:0 0 8px"><h2>Upcoming Bills</h2><span class="section-detail">' + esc(fmtMoney(d.obligations.openTotal)) + ' open</span></div>' + billsInner + '</section>' +
+          '</div>' +
+          overviewCards + noteCard;
+      }
+
+      function renderSpending() {
+        var d = state.data;
+        var cats = d.spending.categories || [];
+        var maxCat = cats.length ? cats[0].total : 1;
+
+        var catHtml = cats.length
+          ? '<div class="cat-list">' + cats.slice(0, 8).map(function (c) {
+              var pct = Math.max(4, Math.round((c.total / maxCat) * 100));
+              return '<div class="cat-item"><div class="cat-top"><span>' + esc(c.name) + '</span><span>' + esc(fmtMoney(c.total)) + '</span></div><div class="cat-track"><div class="cat-fill" style="width:' + pct + '%"></div></div></div>';
+            }).join('') + '</div>'
+          : '<div class="empty"><strong>No categorized expenses yet</strong></div>';
+
+        var txRows = (d.spending.recent || []);
+        var txHtml = txRows.length
+          ? '<div class="list">' + txRows.map(function (tx) {
+              var isIn = /^(income|refund|reimbursement|έσοδο)/i.test(tx.type);
+              var isTr = /^(transfer|μεταφορά)/i.test(tx.type);
+              var prefix = isIn ? '+' : isTr ? '' : '−';
+              var cls = isIn ? 'amt-in' : '';
+              return '<div class="row">' +
+                '<div class="row-main"><div class="row-title">' + esc(tx.description) + '</div>' +
+                '<div class="row-sub"><span>' + esc(fmtDate(tx.date)) + '</span><span>·</span><span>' + esc(tx.category) + '</span>' +
+                (tx.account ? '<span>·</span><span>' + esc(tx.account) + '</span>' : '') +
+                '<span class="chip">' + esc(tx.type) + '</span></div></div>' +
+                '<div class="row-amt ' + cls + '">' + esc(tx.amount !== null ? prefix + fmtMoney(tx.amount) : '—') + '</div></div>';
+            }).join('') + '</div>'
+          : '<div class="empty"><strong>No transactions recorded</strong>Report expenses or send statements to your assistant to populate this tab.</div>';
+
+        var budgetLines = d.obligations.budgetLines || [];
+        var budgetHtml = budgetLines.length
+          ? '<div class="list">' + budgetLines.map(function (b) {
+              return '<div class="row"><div class="row-main"><div class="row-title">' + esc(b.name) + '</div>' +
+                '<div class="row-sub"><span class="chip">' + esc(b.tier) + '</span>' +
+                (b.dueDate ? '<span>Due ' + esc(fmtDate(b.dueDate)) + '</span>' : '') +
+                '<span class="chip ' + (b.paid ? 'chip-ok' : 'chip-warn') + '">' + esc(b.status) + '</span></div></div>' +
+                '<div class="row-amt ' + (b.isIncome ? 'amt-in' : '') + '">' + esc(fmtMoney(b.amount)) + '</div></div>';
+            }).join('') + '</div>'
+          : '<div class="empty"><strong>No cycle budget lines</strong></div>';
+
+        return renderHero('Spending & Budget', 'Cycle expenses, categories, and monthly plan') + renderBanners() +
+          '<div class="kpi-grid-3">' +
+            '<div class="glass kpi"><div class="kpi-head"><span>Cycle expenses</span><span class="kpi-dot" style="background:var(--c-spend)"></span></div><div class="kpi-val">' + esc(fmtMoney(d.spending.cycleSpent)) + '</div><div class="kpi-note">' + esc(d.spending.cycleCount + ' confirmed expenses') + '</div></div>' +
+            '<div class="glass kpi"><div class="kpi-head"><span>Free to spend</span><span class="kpi-dot" style="background:var(--c-day)"></span></div><div class="kpi-val">' + esc(fmtMoney(d.today.free)) + '</div><div class="kpi-note">From Today named ranges</div></div>' +
+            '<div class="glass kpi"><div class="kpi-head"><span>Daily allowance</span><span class="kpi-dot" style="background:var(--c-goal)"></span></div><div class="kpi-val">' + esc(fmtMoney(d.today.perDay)) + '</div><div class="kpi-note">' + esc(d.today.daysLeft ? d.today.daysLeft + ' days remaining' : 'Cycle dates not set') + '</div></div>' +
+          '</div>' +
+          '<div class="duo">' +
+            '<section class="glass card"><div class="section-head" style="margin:0 0 12px"><h2>Top Categories</h2><span class="section-detail">Current cycle</span></div>' + catHtml + '</section>' +
+            '<section class="glass card"><div class="section-head" style="margin:0 0 8px"><h2>Cycle Budget</h2><span class="section-detail">' + esc(d.obligations.cycle || 'All cycles') + '</span></div>' + budgetHtml + '</section>' +
+          '</div>' +
+          '<div class="section-head"><h2>Recent Transactions</h2><span class="section-detail">' + esc(txRows.length + ' shown') + '</span></div>' +
+          '<section class="glass">' + txHtml + '</section>';
+      }
+
+      function renderObligations() {
+        var d = state.data;
+        var items = d.obligations.items || [];
+        var openItems = items.filter(function (i) { return !i.paid; });
+        var paidItems = items.filter(function (i) { return i.paid; });
+
+        function renderBillList(list, emptyMsg) {
+          if (!list.length) return '<div class="empty"><strong>' + esc(emptyMsg) + '</strong></div>';
+          return '<div class="list">' + list.map(function (b) {
+            return '<div class="row"><div class="row-main"><div class="row-title">' + esc(b.name) + '</div>' +
+              '<div class="row-sub"><span>' + esc(b.dueDate ? 'Due ' + fmtDate(b.dueDate) : 'No due date') + '</span>' +
+              '<span class="chip ' + (b.paid ? 'chip-ok' : 'chip-warn') + '">' + esc(b.status) + '</span>' +
+              '<span class="chip">' + esc(b.source) + '</span></div></div>' +
+              '<div class="row-amt">' + esc(fmtMoney(b.amount)) + '</div></div>';
+          }).join('') + '</div>';
+        }
+
+        var accRows = d.accounts.rows || [];
+        var accHtml = accRows.length
+          ? '<div class="list">' + accRows.map(function (a) {
+              var freshChip = a.asOf
+                ? (a.stale ? '<span class="chip chip-bad">Stale · ' + esc(fmtShortDate(a.asOf)) + '</span>' : a.estimate ? '<span class="chip chip-warn">Estimate · ' + esc(fmtShortDate(a.asOf)) + '</span>' : '<span class="chip chip-ok">Verified · ' + esc(fmtShortDate(a.asOf)) + '</span>')
+                : '<span class="chip">No date</span>';
+              return '<div class="row"><div class="row-main"><div class="row-title">' + esc(a.name) + '</div>' +
+                '<div class="row-sub"><span>' + esc(a.type) + '</span>' +
+                '<span class="chip">' + (a.includeInLiquidity ? 'In liquidity' : a.isCard ? 'Card' : 'Excluded') + '</span>' +
+                freshChip + '</div></div><div class="row-amt">' + esc(fmtMoney(a.balance)) + '</div></div>';
+            }).join('') + '</div>'
+          : '<div class="empty"><strong>No accounts recorded</strong></div>';
+
+        var debtRows = d.debts.rows || [];
+        var debtHtml = debtRows.length
+          ? '<div class="list">' + debtRows.map(function (db) {
+              return '<div class="row"><div class="row-main"><div class="row-title">' + esc(db.name) + '</div>' +
+                '<div class="row-sub">' + (db.monthlyPayment ? '<span>Instalment ' + esc(fmtMoney(db.monthlyPayment)) + '/mo</span>' : '<span>No monthly instalment recorded</span>') +
+                (db.asOf ? '<span>· as of ' + esc(fmtDate(db.asOf)) + '</span>' : '') + '</div></div>' +
+                '<div class="row-amt">' + esc(fmtMoney(db.balance)) + '</div></div>';
+            }).join('') + '</div>'
+          : '<div class="empty"><strong>No active loans or debts</strong></div>';
+
+        return renderHero('Bills, Accounts & Debt', 'Deduplicated Budget + Schedule obligations and cash accounts') + renderBanners() +
+          '<div class="kpi-grid-3">' +
+            '<div class="glass kpi"><div class="kpi-head"><span>Liquid accounts</span><span class="kpi-dot" style="background:var(--c-cash)"></span></div><div class="kpi-val">' + esc(fmtMoney(d.accounts.liquidTotal !== null ? d.accounts.liquidTotal : d.today.cashNow)) + '</div><div class="kpi-note">' + esc(d.accounts.unknownLiquid ? d.accounts.unknownLiquid + ' account(s) with unknown balance' : accRows.length + ' accounts tracked') + '</div></div>' +
+            '<div class="glass kpi"><div class="kpi-head"><span>Open obligations</span><span class="kpi-dot" style="background:var(--c-bills)"></span></div><div class="kpi-val">' + esc(fmtMoney(d.obligations.openTotal)) + '</div><div class="kpi-note">' + esc(d.obligations.openCount + ' unpaid · linked items counted once') + '</div></div>' +
+            '<div class="glass kpi"><div class="kpi-head"><span>Total debt</span><span class="kpi-dot" style="background:var(--c-debt)"></span></div><div class="kpi-val">' + esc(fmtMoney(d.debts.total)) + '</div><div class="kpi-note">' + esc(debtRows.length + ' active loans/cards') + '</div></div>' +
+          '</div>' +
+          '<div class="duo">' +
+            '<section class="glass card"><div class="section-head" style="margin:0 0 8px"><h2>Open Obligations</h2><span class="section-detail">' + esc(openItems.length) + '</span></div>' + renderBillList(openItems, 'All cycle obligations paid') + '</section>' +
+            '<section class="glass card"><div class="section-head" style="margin:0 0 8px"><h2>Paid This Cycle</h2><span class="section-detail">' + esc(fmtMoney(d.obligations.paidTotal)) + '</span></div>' + renderBillList(paidItems, 'No paid obligations recorded yet') + '</section>' +
+          '</div>' +
+          '<div class="section-head"><h2>Money &amp; Accounts</h2><span class="section-detail">' + esc(accRows.length + ' accounts') + '</span></div>' +
+          '<section class="glass">' + accHtml + '</section>' +
+          '<div class="section-head"><h2>Loans &amp; Cards</h2><span class="section-detail">' + esc(fmtMoney(d.debts.total)) + '</span></div>' +
+          '<section class="glass">' + debtHtml + '</section>';
+      }
+
+      function renderInsurance() {
+        var ins = state.data.insurance;
+        var rows = ins.rows || [];
+        var next = ins.nextRenewal;
+
+        var listHtml = rows.length
+          ? '<div class="list">' + rows.map(function (p, idx) {
+              var badge = p.renewalPast
+                ? '<span class="chip chip-bad">Renewal passed</span>'
+                : p.renewalSoon
+                  ? '<span class="chip chip-warn">Renews in ' + esc(p.daysToRenewal) + ' d</span>'
+                  : '<span class="chip ' + (p.active ? 'chip-ok' : '') + '">' + esc(p.status) + '</span>';
+              return '<button type="button" class="row row-clickable" data-ins-idx="' + idx + '">' +
+                '<div class="row-main"><div class="row-title">' + esc(p.name) + '</div>' +
+                '<div class="row-sub">' +
+                  (p.policyNumber ? '<span>Policy #' + esc(p.policyNumber) + '</span><span>·</span>' : '') +
+                  '<span>' + esc([p.insurer, p.subject].filter(Boolean).join(' · ') || 'No insurer recorded') + '</span>' +
+                  '<span>·</span><span>Renewal ' + esc(fmtDate(p.renewalDate)) + '</span>' +
+                  badge +
+                '</div></div>' +
+                '<div class="row-amt">' + esc(p.annualPremium !== null ? fmtMoney(p.annualPremium) + '/yr' : fmtMoney(p.lastPremium)) + '</div>' +
+              '</button>';
+            }).join('') + '</div>'
+          : '<div class="empty"><strong>No insurance policies recorded</strong>Send a policy PDF or renewal notice to your assistant to track coverage, exclusions, and renewal dates.</div>';
+
+        return renderHero('Insurance', 'Policies, coverage limits, exclusions, and renewal alerts') + renderBanners() +
+          '<div class="kpi-grid-3">' +
+            '<div class="glass kpi"><div class="kpi-head"><span>Annual premiums</span><span class="kpi-dot" style="background:var(--c-health)"></span></div><div class="kpi-val">' + esc(fmtMoney(ins.annualTotal)) + '</div><div class="kpi-note">' + esc(ins.unknownPremiums ? ins.unknownPremiums + ' active without known premium' : 'Active policies annualized') + '</div></div>' +
+            '<div class="glass kpi"><div class="kpi-head"><span>Next renewal</span><span class="kpi-dot" style="background:var(--c-bills)"></span></div><div class="kpi-val">' + esc(next ? fmtDate(next.date) : '—') + '</div><div class="kpi-note">' + esc(next ? next.name + ' (in ' + next.days + ' d)' : 'No upcoming renewal date') + '</div></div>' +
+            '<div class="glass kpi"><div class="kpi-head"><span>Policies</span><span class="kpi-dot" style="background:var(--c-day)"></span></div><div class="kpi-val">' + esc(rows.length) + '</div><div class="kpi-note">' + esc(ins.activeCount + ' active · ' + ins.soonCount + ' renew within 30 d') + '</div></div>' +
+          '</div>' +
+          '<div class="section-head"><h2>Policies</h2><span class="section-detail">Tap a policy for full details</span></div>' +
+          '<section class="glass">' + listHtml + '</section>';
+      }
+
+      function renderProperties() {
+        var props = state.data.properties;
+        var rows = props.rows || [];
+        var next = props.nextLeaseEnd;
+
+        var listHtml = rows.length
+          ? '<div class="list">' + rows.map(function (p, idx) {
+              var statusBadge = p.status
+                ? '<span class="chip ' + (p.isRentedOut ? 'chip-ok' : 'chip-day') + '">' + esc(p.status) + '</span>'
+                : '<span class="chip">Status not recorded</span>';
+              var budgetBadge = p.isRentedOut && !p.belongsToOwner ? '<span class="chip">Outside your budget</span>' : '';
+              return '<button type="button" class="row row-clickable" data-prop-idx="' + idx + '">' +
+                '<div class="row-main"><div class="row-title">' + esc(p.name) + '</div>' +
+                '<div class="row-sub">' +
+                  '<span>' + esc([p.address, p.tenant ? 'Tenant: ' + p.tenant : null, p.leaseEnd ? 'Ends ' + fmtDate(p.leaseEnd) : null].filter(Boolean).join(' · ') || p.type || 'Property') + '</span>' +
+                  statusBadge + budgetBadge +
+                '</div></div>' +
+                '<div class="row-amt">' + esc(p.monthlyRent !== null ? fmtMoney(p.monthlyRent) + '/mo' : '—') + '</div>' +
+              '</button>';
+            }).join('') + '</div>'
+          : '<div class="empty"><strong>No properties recorded</strong>Tell your assistant about homes you own, rent, or lease out to track leases and documents.</div>';
+
+        var rentNote = props.ownerMonthlyRent && props.otherMonthlyRent
+          ? 'Your budget · +' + fmtMoney(props.otherMonthlyRent) + '/mo third-party'
+          : props.otherMonthlyRent
+            ? fmtMoney(props.otherMonthlyRent) + '/mo outside your budget'
+            : props.rentedCount + ' rented properties';
+
+        return renderHero('Properties & Leases', 'Owned homes, rentals, tenants, and lease documents') + renderBanners() +
+          '<div class="kpi-grid-3">' +
+            '<div class="glass kpi"><div class="kpi-head"><span>Your monthly rent income</span><span class="kpi-dot" style="background:var(--c-home)"></span></div><div class="kpi-val">' + esc(fmtMoney(props.ownerMonthlyRent)) + '</div><div class="kpi-note">' + esc(rentNote) + '</div></div>' +
+            '<div class="glass kpi"><div class="kpi-head"><span>Properties</span><span class="kpi-dot" style="background:var(--c-day)"></span></div><div class="kpi-val">' + esc(rows.length) + '</div><div class="kpi-note">' + esc(props.rentedCount + ' rented out') + '</div></div>' +
+            '<div class="glass kpi"><div class="kpi-head"><span>Next lease end</span><span class="kpi-dot" style="background:var(--c-bills)"></span></div><div class="kpi-val">' + esc(next ? fmtDate(next.date) : '—') + '</div><div class="kpi-note">' + esc(next ? next.name + ' (in ' + next.days + ' d)' : 'No upcoming lease end') + '</div></div>' +
+          '</div>' +
+          '<div class="section-head"><h2>Properties</h2><span class="section-detail">Tap a property for full details</span></div>' +
+          '<section class="glass">' + listHtml + '</section>';
+      }
+
+      function openModal(title, subtitle, fields, extraHtml) {
+        document.getElementById('modalTitle').textContent = title;
+        document.getElementById('modalSub').textContent = subtitle || '';
+        document.getElementById('modalFields').innerHTML = fields.map(function (f) {
+          var valHtml = f.url
+            ? '<a class="link" href="' + esc(f.url) + '" target="_blank" rel="noopener noreferrer">' + esc(f.value || 'Open document') + ' ↗</a>'
+            : esc(f.value != null && f.value !== '' ? f.value : '—');
+          return '<div class="kv-row"><dt>' + esc(f.label) + '</dt><dd>' + valHtml + '</dd></div>';
+        }).join('');
+        document.getElementById('modalExtra').innerHTML = extraHtml || '';
+        document.getElementById('modalBackdrop').classList.add('open');
+      }
+
+      function closeModal() {
+        document.getElementById('modalBackdrop').classList.remove('open');
+      }
+
+      function wireDetails() {
+        document.querySelectorAll('[data-ins-idx]').forEach(function (el) {
+          el.addEventListener('click', function () {
+            var p = state.data.insurance.rows[Number(el.getAttribute('data-ins-idx'))];
+            if (!p) return;
+            openModal(p.name, [p.insurer, p.subject].filter(Boolean).join(' · '), [
+              { label: 'Policy number', value: p.policyNumber },
+              { label: 'Status', value: p.status },
+              { label: 'Insurer', value: p.insurer },
+              { label: 'Insured item / person', value: p.subject },
+              { label: 'Annual premium', value: p.annualPremium !== null ? fmtMoney(p.annualPremium) : '—' },
+              { label: 'Last premium paid', value: p.lastPremium !== null ? fmtMoney(p.lastPremium) : '—' },
+              { label: 'Payment frequency', value: p.paymentFrequency },
+              { label: 'Next payment due', value: fmtDate(p.nextPaymentDue) },
+              { label: 'Renewal date', value: fmtDate(p.renewalDate) },
+              { label: 'Coverage period', value: (p.coverageStart || p.coverageEnd) ? fmtDate(p.coverageStart) + ' → ' + fmtDate(p.coverageEnd) + (p.datesVerified ? ' (verified)' : '') : '—' },
+              { label: 'Coverage limit', value: p.coverageLimit !== null ? fmtMoney(p.coverageLimit) : '—' },
+              { label: 'Main coverage', value: p.mainCoverage },
+              { label: 'Key exclusions', value: p.keyExclusions },
+              { label: 'Deductibles', value: p.deductibles },
+              { label: 'Claims contact', value: p.claimsContact },
+              { label: 'Policy document', value: p.sourceUrl ? 'Open source' : '—', url: p.sourceUrl },
+              { label: 'Last verified', value: fmtDate(p.lastVerified) },
+            ], p.note ? '<div class="note-box">' + esc(p.note) + '</div>' : '');
+          });
+        });
+
+        document.querySelectorAll('[data-prop-idx]').forEach(function (el) {
+          el.addEventListener('click', function () {
+            var p = state.data.properties.rows[Number(el.getAttribute('data-prop-idx'))];
+            if (!p) return;
+            openModal(p.name, [p.type, p.address].filter(Boolean).join(' · '), [
+              { label: 'Address', value: p.address },
+              { label: 'Type', value: p.type },
+              { label: 'Owner', value: p.owner },
+              { label: 'Status', value: p.status || 'Not recorded' },
+              { label: 'Tenant / Landlord', value: p.tenant },
+              { label: 'Monthly rent', value: p.monthlyRent !== null ? fmtMoney(p.monthlyRent) : '—' },
+              { label: 'Lease start', value: fmtDate(p.leaseStart) },
+              { label: 'Lease end', value: fmtDate(p.leaseEnd) },
+              { label: 'Deposit', value: p.deposit !== null ? fmtMoney(p.deposit) : '—' },
+              { label: 'Included in your budget', value: p.inOwnerBudget === null ? '—' : p.inOwnerBudget ? 'Yes' : 'No' },
+              { label: 'Lease document', value: p.documentUrl ? 'Open lease PDF' : '—', url: p.documentUrl },
+            ], p.note ? '<div class="note-box">' + esc(p.note) + '</div>' : '');
+          });
+        });
+      }
+
+      function render() {
+        var main = document.getElementById('main');
+        if (state.error) {
+          main.innerHTML = '<div class="glass card"><h1 style="margin:0 0 8px">Could not read your Sheet</h1><p style="color:var(--fg-2);margin:0 0 14px">' + esc(state.error) + '</p><button type="button" class="btn" id="retryBtn">Try again</button></div>';
+          document.getElementById('retryBtn').addEventListener('click', loadData);
+          return;
+        }
+        if (!state.data) return;
+
+        var meta = state.data.meta;
+        document.title = meta.appName;
+        document.getElementById('sideAppName').textContent = meta.appName;
+        document.getElementById('sideAvatar').textContent = initialsOf(meta.displayName);
+        document.getElementById('sideSub').textContent = state.isPreview ? 'Synthetic Preview' : 'Private Sheet Dashboard';
+
+        if (state.tab === 'spending') main.innerHTML = renderSpending();
+        else if (state.tab === 'obligations') main.innerHTML = renderObligations();
+        else if (state.tab === 'insurance') main.innerHTML = renderInsurance();
+        else if (state.tab === 'properties') main.innerHTML = renderProperties();
+        else main.innerHTML = renderSummary();
+
+        var topRef = document.getElementById('topRefreshBtn');
+        if (topRef) topRef.addEventListener('click', loadData);
+        var topTheme = document.getElementById('topThemeBtn');
+        if (topTheme) topTheme.addEventListener('click', cycleTheme);
+        wireDetails();
+      }
+
+      function syntheticPreviewData() {
+        return {
+          meta: {
+            appName: 'AlexOS',
+            displayName: 'Alex',
+            ownerKey: 'Alex',
+            currency: 'EUR',
+            locale: 'en-GB',
+            timeZone: 'Europe/Athens',
+            today: '2026-12-15',
+            fetchedAt: new Date().toISOString(),
+            isEmpty: false,
+            warnings: [],
+          },
+          today: {
+            cycleStart: '2026-12-01',
+            cycleEnd: '2026-12-31',
+            nextPayday: '2027-01-01',
+            cashNow: 3420.5,
+            toPay: 685.0,
+            free: 2335.5,
+            perDay: 137.38,
+            holdback: 400.0,
+            revision: 'youros-1',
+            lastUpdate: '2026-12-15 09:15',
+            lastNote: 'Reconciled December card statement and logged coffee expense (synthetic data).',
+            daysLeft: 17,
+          },
+          accounts: {
+            rows: [
+              { id: 'acc-1', name: 'Main Checking', type: 'Checking', isCard: false, includeInLiquidity: true, balance: 1570.5, asOf: '2026-12-15', ageDays: 0, stale: false, estimate: false },
+              { id: 'acc-2', name: 'Emergency Savings', type: 'Savings', isCard: false, includeInLiquidity: true, balance: 1850.0, asOf: '2026-12-14', ageDays: 1, stale: false, estimate: false },
+              { id: 'acc-3', name: 'Rewards Card', type: 'Credit Card', isCard: true, includeInLiquidity: false, balance: -245.0, asOf: '2026-12-10', ageDays: 5, stale: false, estimate: true },
+            ],
+            liquidTotal: 3420.5,
+            unknownLiquid: 0,
+          },
+          spending: {
+            cycleSpent: 412.8,
+            cycleCount: 11,
+            categories: [
+              { name: 'Groceries', total: 186.4 },
+              { name: 'Dining & Coffee', total: 94.2 },
+              { name: 'Transport', total: 78.5 },
+              { name: 'Household', total: 53.7 },
+            ],
+            dailySeries: [
+              { date: '2026-12-02', total: 42.5 }, { date: '2026-12-04', total: 18.2 },
+              { date: '2026-12-05', total: 64.0 }, { date: '2026-12-07', total: 29.8 },
+              { date: '2026-12-09', total: 55.4 }, { date: '2026-12-10', total: 14.5 },
+              { date: '2026-12-12', total: 88.2 }, { date: '2026-12-13', total: 36.4 },
+              { date: '2026-12-14', total: 41.0 }, { date: '2026-12-15', total: 22.8 },
+            ],
+            recent: [
+              { id: 'tx-1', date: '2026-12-15', description: 'Morning coffee', type: 'Expense', status: 'Confirmed', amount: 2.8, account: 'Main Checking', category: 'Dining & Coffee' },
+              { id: 'tx-2', date: '2026-12-15', description: 'Neighborhood bakery', type: 'Expense', status: 'Confirmed', amount: 20.0, account: 'Main Checking', category: 'Groceries' },
+              { id: 'tx-3', date: '2026-12-14', description: 'Supermarket weekly shop', type: 'Expense', status: 'Confirmed', amount: 41.0, account: 'Main Checking', category: 'Groceries' },
+              { id: 'tx-4', date: '2026-12-01', description: 'Monthly salary', type: 'Income', status: 'Confirmed', amount: 2600.0, account: 'Main Checking', category: 'Income' },
+            ],
+          },
+          obligations: {
+            cycle: '2026-12',
+            openCount: 3,
+            paidCount: 2,
+            openTotal: 685.0,
+            paidTotal: 155.0,
+            items: [
+              { id: 'b-1', name: 'Apartment rent', dueDate: '2026-12-20', amount: 580.0, status: 'Upcoming', paid: false, tier: 'HARD', source: 'budget' },
+              { id: 'b-2', name: 'Electricity bill', dueDate: '2026-12-23', amount: 72.0, status: 'Upcoming', paid: false, tier: 'BILLS', source: 'schedule' },
+              { id: 'b-3', name: 'Mobile & fiber plan', dueDate: '2026-12-27', amount: 33.0, status: 'Upcoming', paid: false, tier: 'BILLS', source: 'budget' },
+              { id: 'b-4', name: 'Building common charges', dueDate: '2026-12-05', amount: 45.0, status: 'Paid', paid: true, tier: 'BILLS', source: 'budget' },
+              { id: 'b-5', name: 'Health insurance instalment', dueDate: '2026-12-10', amount: 110.0, status: 'Paid', paid: true, tier: 'HARD', source: 'budget' },
+            ],
+            budgetLines: [
+              { id: 'inc-1', name: 'Monthly salary', tier: 'INCOME', amount: 2600.0, dueDate: '2026-12-01', status: 'Received', paid: true, isIncome: true },
+              { id: 'b-1', name: 'Apartment rent', tier: 'HARD', amount: 580.0, dueDate: '2026-12-20', status: 'Upcoming', paid: false, isIncome: false },
+              { id: 'b-4', name: 'Building common charges', tier: 'BILLS', amount: 45.0, dueDate: '2026-12-05', status: 'Paid', paid: true, isIncome: false },
+            ],
+          },
+          debts: {
+            rows: [
+              { id: 'd-1', name: 'Auto loan', status: 'Active', balance: 6200.0, asOf: '2026-12-01', monthlyPayment: 185.0 },
+              { id: 'd-2', name: 'Rewards Card', status: 'Active', balance: 245.0, asOf: '2026-12-10', monthlyPayment: null },
+            ],
+            total: 6445.0,
+            unknownCount: 0,
+          },
+          insurance: {
+            rows: [
+              { id: 'ins-1', name: 'Private Health Plan', insurer: 'Demo Mutual', subject: 'Alex', status: 'Active', active: true, renewalDate: '2027-01-05', daysToRenewal: 21, renewalSoon: true, renewalPast: false, lastPremium: 110, paymentFrequency: 'Monthly', annualPremium: 1320, policyNumber: 'HLTH-90412', coverageStart: '2026-01-05', coverageEnd: '2027-01-05', datesVerified: true, coverageLimit: 250000, mainCoverage: 'Inpatient hospitalization & surgery', keyExclusions: 'Cosmetic procedures', deductibles: '€500 annual deductible', claimsContact: '+30 210 000 0000', sourceUrl: 'https://example.com/policy-health.pdf', lastVerified: '2026-12-10' },
+              { id: 'ins-2', name: 'Home & Contents', insurer: 'Demo Shield', subject: 'City Apartment', status: 'Active', active: true, renewalDate: '2027-05-15', daysToRenewal: 151, renewalSoon: false, renewalPast: false, lastPremium: 240, paymentFrequency: 'Annual', annualPremium: 240, policyNumber: 'HOME-33821', coverageStart: '2026-05-15', coverageEnd: '2027-05-15', datesVerified: true, coverageLimit: 120000, mainCoverage: 'Fire, earthquake, water damage', keyExclusions: 'Wear and tear', deductibles: '€250 per claim', claimsContact: 'claims@example.com', sourceUrl: 'https://example.com/policy-home.pdf', lastVerified: '2026-12-01' },
+            ],
+            activeCount: 2,
+            soonCount: 1,
+            annualTotal: 1560.0,
+            unknownPremiums: 0,
+            nextRenewal: { name: 'Private Health Plan', date: '2027-01-05', days: 21, soon: true },
+          },
+          properties: {
+            rows: [
+              { id: 'p-1', name: 'City Studio Apartment', address: '12 Example Ave, Athens', type: 'Apartment', owner: 'Alex', status: 'Rented', isRentedOut: true, tenant: 'Demo Tenant', monthlyRent: 520, leaseStart: '2025-06-01', leaseEnd: '2027-05-31', deposit: 520, documentUrl: 'https://example.com/lease-studio.pdf', inOwnerBudget: true, belongsToOwner: true, note: 'Annual rent indexed every June.' },
+              { id: 'p-2', name: 'Primary Residence', address: '48 Sample St, Athens', type: 'Apartment', owner: 'Alex', status: 'Owner occupied', isRentedOut: false, tenant: null, monthlyRent: null, leaseStart: null, leaseEnd: null, deposit: null, documentUrl: null, inOwnerBudget: null, belongsToOwner: true, note: null },
+            ],
+            rentedCount: 1,
+            ownerMonthlyRent: 520.0,
+            otherMonthlyRent: null,
+            nextLeaseEnd: { name: 'City Studio Apartment', date: '2027-05-31', days: 167 },
+          },
+          goals: [],
+          portfolio: { rows: [], costTotalEur: null },
+          documents: [],
+        };
+      }
+
+      function loadData() {
+        state.loading = true;
+        state.error = null;
+        if (state.data) render();
+
+        if (window.google && window.google.script && window.google.script.run) {
+          state.isPreview = false;
+          window.google.script.run
+            .withSuccessHandler(function (payload) {
+              state.loading = false;
+              state.data = payload;
+              render();
+            })
+            .withFailureHandler(function (err) {
+              state.loading = false;
+              state.error = (err && err.message) || String(err || 'Unknown error');
+              render();
+            })
+            .getDashboardData();
+        } else {
+          state.isPreview = true;
+          state.loading = false;
+          state.data = syntheticPreviewData();
+          render();
+        }
+      }
+
+      applyTheme(state.theme);
+      renderNav();
+
+      document.getElementById('sideRefreshBtn').addEventListener('click', loadData);
+      document.getElementById('sideThemeBtn').addEventListener('click', cycleTheme);
+      document.getElementById('modalCloseBtn').addEventListener('click', closeModal);
+      document.getElementById('modalBackdrop').addEventListener('click', function (e) {
+        if (e.target === e.currentTarget) closeModal();
+      });
+      document.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape') closeModal();
+      });
+
+      loadData();
+    })();
+  </script>
+</body>
+</html>

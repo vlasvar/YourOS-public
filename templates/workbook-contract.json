@@ -274,24 +274,6 @@
         "Source page",
         "Status"
       ]
-    },
-    "Nutrition": {
-      "headerRow": 1,
-      "headers": [
-        "Date",
-        "Sequence",
-        "Description",
-        "Calories min",
-        "Calories max",
-        "Protein min",
-        "Protein max",
-        "Carbs min",
-        "Carbs max",
-        "Weight",
-        "Accuracy",
-        "Source",
-        "Notes"
-      ]
     }
   }
 }

@@ -142,13 +142,13 @@ describe("category screens", () => {
     expect(screen.getByRole("button", { name: /Reward World Mastercard \*0001/ })).toBeInTheDocument();
   });
 
-  it("index: eight category links with live summaries, footer line and Drive link", () => {
+  it("index: seven category links with live summaries, footer line and Drive link", () => {
     const summaries = Object.fromEntries(
-      ["accounts", "debt", "insurance", "goals", "investments", "nutrition", "leases", "documents"].map((id) => [id, { lead: `lead-${id}`, value: id === "debt" ? "12.340 €" : "—" }]),
+      ["accounts", "debt", "insurance", "goals", "investments", "leases", "documents"].map((id) => [id, { lead: `lead-${id}`, value: id === "debt" ? "12.340 €" : "—" }]),
     ) as never;
     render(<BrowseIndex summaries={summaries} />);
     expect(screen.getAllByRole("heading", { level: 1 })).toHaveLength(1);
-    expect(screen.getAllByRole("link").filter((l) => l.getAttribute("href")?.startsWith("/browse/"))).toHaveLength(8);
+    expect(screen.getAllByRole("link").filter((l) => l.getAttribute("href")?.startsWith("/browse/"))).toHaveLength(7);
     expect(screen.getByRole("link", { name: /Loans & cards/ })).toHaveTextContent("12.340 €");
     expect(screen.getByText("Contracts, admin: when a source is connected")).toBeInTheDocument();
     expect(screen.getByRole("link", { name: /Open documents folder/ })).toBeInTheDocument();

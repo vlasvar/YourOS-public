@@ -14,7 +14,6 @@ const ROUTES: string[] = [
   "/browse/budget",
   "/browse/goals",
   "/browse/investments",
-  "/browse/nutrition",
   "/browse/leases",
   "/browse/documents",
 ];

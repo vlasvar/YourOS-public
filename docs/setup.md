@@ -64,8 +64,22 @@ expense, 97.20 available, 67.20 free and 6.72 per day. Remove the test rows
 or the disposable resource and verify cleanup by reading or listing it.
 Never put the rehearsal data in the live ledger.
 
+## Built-in Apps Script dashboard (zero hosting)
+
+For a live, private, cross-device dashboard with no external host, API keys,
+or OAuth setup, deploy the container-bound web app in [`apps-script/`](../apps-script/README.md):
+
+1. Open **Extensions → Apps Script** inside the owner's private Google Sheet.
+2. Paste [`apps-script/Code.gs`](../apps-script/Code.gs) and add `Dashboard.html`
+   from [`apps-script/Dashboard.html`](../apps-script/Dashboard.html).
+3. Deploy as a **Web app** with **Execute as: Me** and **Who has access: Only myself**.
+
+Because the script is bound to the owner's Sheet and restricted to *Only myself*,
+signed-out visitors and other Google accounts cannot access the page or data,
+and the dashboard reads fresh values directly from the Sheet on every load.
+
 ## Optional reference app
 
 The [local demo](../README.md#demo) requires permission for execution.
-The bundled Next.js app has its own live sign-in and Sheets configuration.
-The no-execution path uses the selected workspace's private capabilities.
+The bundled Next.js app in `web/` has its own live sign-in and Sheets configuration.
+The no-execution path uses the built-in Apps Script web app or the selected workspace's private capabilities.

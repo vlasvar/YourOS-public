@@ -76,7 +76,7 @@ export function DebtScreen({ model, error }: { model: DebtModel | null; error?: 
           <p className={styles.note}>
             No instalment chart is shown: the data has no end dates. Which debt ends first is shown on the{" "}
             <Link href="/browse/goals" prefetch={false} className={styles.link}>
-              Goals · Level 2
+              Goals
             </Link>
             .
           </p>

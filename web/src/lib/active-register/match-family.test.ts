@@ -3,7 +3,7 @@ import { describe, expect, it } from "vitest";
 import { matchFamily, planCycleSeed, cycleFor, type Cell } from "./daily-budget";
 
 describe("matchFamily keeps separate tax obligations apart", () => {
-  it("gives road tax, the 4611 arrangement and the monthly instalment different families", () => {
+  it("gives road tax and monthly tax instalments different families", () => {
     expect(matchFamily("Road tax 2027 — DEMO123")).toBe("road-tax");
     expect(matchFamily("Τέλη κυκλοφορίας 2027")).toBe("road-tax");
     expect(matchFamily("Tax instalment — next payment")).toBe("tax");

@@ -54,7 +54,7 @@ export function YearView({data}:{data:AnnualOutlook}){
       <p className="mt-1 text-sm text-slate-500">The regular income and extra receipts we have placed in the right pay cycle.</p>
       <div className="mt-4 grid grid-cols-3 gap-2 rounded-2xl bg-slate-50 p-3 sm:gap-4 sm:p-5">
         <div><p className="text-[11px] text-slate-500">Salary · 12×</p><p className="mt-1 font-mono text-sm font-bold text-slate-900 sm:text-lg">{eur(data.salary*12)}</p></div>
-        <div><p className="text-[11px] text-slate-500">27th receipt · 12×</p><p className="mt-1 font-mono text-sm font-bold text-slate-900 sm:text-lg">{eur(data.receipt27*12)}</p></div>
+        <div><p className="text-[11px] text-slate-500">Secondary income · 12×</p><p className="mt-1 font-mono text-sm font-bold text-slate-900 sm:text-lg">{eur(data.receipt27*12)}</p></div>
         <div><p className="text-[11px] text-slate-500">Car allowance · 12×</p><p className="mt-1 font-mono text-sm font-bold text-slate-900 sm:text-lg">{eur(data.allowance*12)}</p></div>
       </div>
       <div className="mt-4 flex items-center justify-between gap-3 rounded-xl bg-indigo-50 px-4 py-3">
@@ -113,7 +113,7 @@ export function YearView({data}:{data:AnnualOutlook}){
           </select>
         </label>
       </div>
-      <p className="mt-2 text-xs leading-5 text-slate-400">In the current scenario: {taxMonths} instalments within 2027, about {eur(yearlyEnfia/installments)} each. This is planning, not an official tax authority date.</p>
+      <p className="mt-2 text-xs leading-5 text-slate-400">In the current scenario: {taxMonths} instalments within {data.year}, about {eur(yearlyEnfia/installments)} each. This is planning, not an official tax authority date.</p>
       <div className="mt-5 grid gap-3 sm:grid-cols-2">
         <label className="grid gap-1.5 text-xs font-semibold text-slate-600">Goal personal spending · €/month
           <input inputMode="decimal" type="number" min="0" step="25" value={target} onChange={e=>setTarget(e.target.value)}
@@ -125,7 +125,7 @@ export function YearView({data}:{data:AnnualOutlook}){
         </label>
       </div>
       <div className="mt-4 grid gap-3 sm:grid-cols-2">
-        <label className="grid gap-1.5 text-xs font-semibold text-slate-600">Bonus June 2027 · planning amount €
+        <label className="grid gap-1.5 text-xs font-semibold text-slate-600">Annual bonus · planning amount €
           <input inputMode="decimal" type="number" min="0" step="100" value={bonusAmount} onChange={e=>setBonusAmount(e.target.value)}
             className="h-11 w-full rounded-xl border border-slate-200 bg-slate-50 px-3 text-sm font-semibold text-slate-900 outline-none focus:ring-2 focus:ring-indigo-300"/>
         </label>
@@ -165,7 +165,7 @@ export function YearView({data}:{data:AnnualOutlook}){
       <div className="flex items-center gap-2 text-slate-900"><Info size={19} className="text-indigo-500"/><h2 className="text-base font-bold">What I have calculated</h2></div>
       <div className="mt-4 grid gap-2 text-sm text-slate-600 sm:grid-cols-2">
         <p>Salary {eur(data.salary)} / month</p>
-        <p>Regular 27th receipt {eur(data.receipt27)} / month</p>
+        <p>Recurring secondary income {eur(data.receipt27)} / month</p>
         <p>Car allowance {eur(data.allowance)} / month</p>
         <p>Fixed and transport {eur(data.monthlyFixed)} / month, before bills</p>
       </div>

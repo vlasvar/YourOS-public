@@ -19,7 +19,7 @@ const SHEET_DATA_FILES: Record<string, string> = {
   "lib/finance/schema.ts": "the Greek column name of the property register",
   "lib/finance/fixtures.ts": "demo data that imitates the Sheet",
   "lib/properties-fixtures.ts": "demo data that imitates the Sheet",
-  "lib/insights/demo-fixtures.ts": "demo data that imitates the Sheet (including its Greek nutrition headers)",
+  "lib/insights/demo-fixtures.ts": "demo data that imitates the Sheet portfolio types and notes",
 };
 
 /** Single lines that are Sheet data: what the app writes into Sheet notes, and words it matches in Sheet text. */

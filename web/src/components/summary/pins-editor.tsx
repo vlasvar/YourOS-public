@@ -19,7 +19,7 @@ export const PIN_LABELS: Record<PinId, string> = {
   max: "Largest purchase",
   statement: "Statement",
   obligations: "Obligations of the cycle",
-  level2: "Level 2",
+  level2: "Emergency fund",
 };
 
 export type PinsConfig = { order: PinId[]; hidden: PinId[] };

@@ -83,35 +83,3 @@ export function demoPortfolio(todayAthens: Iso): { positions: DemoPortfolioPosit
   }
   return { positions, log };
 }
-
-/** Synthetic `Nutrition` tab rows (header + meals) for the last 21 days; weight on most mornings. */
-export function demoNutritionMatrix(todayAthens: Iso): unknown[][] {
-  const rnd = seeded(77);
-  const rows: unknown[][] = [[
-    "Ημερομηνία", "Α/Α γεύματος", "Περιγραφή", "kcal_min", "kcal_max", "Πρωτεΐνη_g_min", "Πρωτεΐνη_g_max",
-    "Υδατ_g_min", "Υδατ_g_max", "Βάρος_kg", "Ακρίβεια", "Πηγή", "Σημείωση",
-  ]];
-  const meals = [
-    { d: "Demo ομελέτα", k: [250, 350], p: [18, 24], c: [1, 4] },
-    { d: "Demo ψάρι με σαλάτα", k: [550, 750], p: [40, 50], c: [10, 20] },
-    { d: "Demo γιαούρτι με ξηρούς καρπούς", k: [300, 420], p: [20, 28], c: [8, 14] },
-    { d: "Demo κοτόπουλο με λαχανικά", k: [450, 600], p: [38, 46], c: [8, 18] },
-  ];
-  let weight = 121.4;
-  for (let back = 20; back >= 0; back--) {
-    const day = addDays(todayAthens, -back);
-    const dmyText = `${day.slice(8, 10)}/${day.slice(5, 7)}/${day.slice(0, 4)}`;
-    weight = Math.round((weight - 0.08 + (rnd() - 0.5) * 0.5) * 10) / 10;
-    const count = back === 0 ? 2 : 3 + (rnd() > 0.5 ? 1 : 0);
-    for (let i = 0; i < count; i++) {
-      const m = meals[i];
-      const f = 0.85 + rnd() * 0.3;
-      const r = (x: number) => Math.round(x * f);
-      rows.push([
-        dmyText, i + 1, m.d, r(m.k[0]), r(m.k[1]), r(m.p[0]), r(m.p[1]), r(m.c[0]), r(m.c[1]),
-        i === 0 && back % 4 !== 3 ? weight : "", "εκτίμηση", "demo", "",
-      ]);
-    }
-  }
-  return rows;
-}

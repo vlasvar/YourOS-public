@@ -1,4 +1,4 @@
-import { Building2, FileText, Landmark, LayoutGrid, PiggyBank, Scale, ShieldCheck, Target, TrendingUp, Wallet } from "lucide-react";
+import { Building2, FileText, Landmark, LayoutGrid, PiggyBank, ShieldCheck, Target, TrendingUp, Wallet } from "lucide-react";
 
 import { CalendarIcon, HeartIcon, ListIcon, type AppNavItem } from "@/components/glass";
 
@@ -19,7 +19,6 @@ export type AppRoute =
   | "/browse/budget"
   | "/browse/goals"
   | "/browse/investments"
-  | "/browse/nutrition"
   | "/browse/leases"
   | "/browse/documents";
 
@@ -50,9 +49,8 @@ export const APP_NAV: AppNavItem[] = [
   { href: routeHref("/browse/accounts"), label: "Money & accounts", icon: <Wallet strokeWidth={2.2} />, color: "cash", group: BROWSE_GROUP, inTabBar: false },
   { href: routeHref("/browse/debt"), label: "Loans & cards", icon: <Landmark strokeWidth={2.2} />, color: "debt", group: BROWSE_GROUP, inTabBar: false },
   { href: routeHref("/browse/insurance"), label: "Insurance", icon: <ShieldCheck strokeWidth={2.2} />, color: "health", group: BROWSE_GROUP, inTabBar: false },
-  { href: routeHref("/browse/goals"), label: "Goals · Level 2", icon: <Target strokeWidth={2.2} />, color: "goal", group: BROWSE_GROUP, inTabBar: false },
+  { href: routeHref("/browse/goals"), label: "Goals", icon: <Target strokeWidth={2.2} />, color: "goal", group: BROWSE_GROUP, inTabBar: false },
   { href: routeHref("/browse/investments"), label: "Investments", icon: <TrendingUp strokeWidth={2.2} />, color: "count", group: BROWSE_GROUP, inTabBar: false },
-  { href: routeHref("/browse/nutrition"), label: "Nutrition", icon: <Scale strokeWidth={2.2} />, color: "food", group: BROWSE_GROUP, inTabBar: false },
   { href: routeHref("/browse/leases"), label: "Property & leases", icon: <Building2 strokeWidth={2.2} />, color: "home", group: BROWSE_GROUP, inTabBar: false },
   { href: routeHref("/browse/documents"), label: "Documents & statements", icon: <FileText strokeWidth={2.2} />, color: "doc", group: BROWSE_GROUP, inTabBar: false },
 ];

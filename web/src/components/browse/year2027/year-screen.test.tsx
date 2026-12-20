@@ -86,7 +86,7 @@ const SCENARIOS: { name: string; changes: Change[] }[] = [
       { label: "First cycle month", value: "4" },
       { label: "Goal personal spending · €/month", value: "480" },
       { label: /Possible extra tax instalment/ as unknown as string, toggle: true },
-      { label: "Bonus June 2027 · planning amount €", value: "2200" },
+      { label: "Annual bonus · planning amount €", value: "2200" },
     ],
   },
   { name: "no target, negative months", changes: [{ label: "Electricity · €/month", value: "2500" }, { label: "Goal personal spending · €/month", value: "" }] },

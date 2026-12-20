@@ -48,13 +48,13 @@ export function GoalsScreen({ goals, level2, goalsError, level2Error }: GoalsScr
     <>
       <PinnedCard
         id="pin-level2"
-        label="Level 2"
+        label="Emergency fund"
         color="goal"
         icon={<WalletIcon />}
-        when="Stability"
+        when="Reserve"
         value={l2?.percent == null ? null : `${l2.percent}%`}
         note={l2 ? `Goal ${formatEuro(l2.target)} · 3 months of essential expenses` : "The daily register could not be read"}
-        visual={<Ring color="goal" progress={l2?.percent == null ? null : 1 - l2.percent / 100} label={`Level 2: ${l2?.percent ?? "—"}% of the target`} />}
+        visual={<Ring color="goal" progress={l2?.percent == null ? null : 1 - l2.percent / 100} label={`Emergency fund: ${l2?.percent ?? "—"}% of the target`} />}
       />
       <PinnedCard
         id="pin-saved"
@@ -70,14 +70,14 @@ export function GoalsScreen({ goals, level2, goalsError, level2Error }: GoalsScr
         color="goal"
         icon={<Target />}
         value={l2?.remaining == null ? null : formatEuro(l2.remaining)}
-        note="To the level target 2"
+        note="Remaining to target"
       />
     </>
   );
 
   return (
     <CategoryPage
-      title="Goals · Level 2"
+      title="Goals"
       color="goal"
       icon={<Target />}
       description="Emergency savings and the goals you fund."
