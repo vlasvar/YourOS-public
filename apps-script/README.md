@@ -4,7 +4,7 @@
 
 ## English
 
-Run your private YourOS glass dashboard **directly inside your Google account**—with **zero Vercel, zero GitHub setup, zero API keys, no `.xlsx` download, and \$0 hosting cost**.
+Run your private YourOS glass dashboard **directly inside your Google account**—with **zero Vercel, zero GitHub setup, zero API keys, no `.xlsx` download, and $0 hosting cost**.
 
 It is bound directly to your private Google Sheet and locked to your own Google login. On a brand-new blank Sheet (`sheets.new`), it includes a **1-click Welcome Setup** that builds all 14 YourOS tabs and 11 named ranges automatically. On an existing YourOS Sheet, it opens straight into your read-only dashboard without touching a single cell.
 

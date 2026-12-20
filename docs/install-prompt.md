@@ -24,7 +24,7 @@ confirm intent if the user sent a bare URL with zero instruction.
 
 Works with **any** AI (Claude, ChatGPT, Gemini, Antigravity, even chat-only)
 and gives the user a permanent, live, owner-only URL on phone and computer with
-\$0 hosting:
+$0 hosting:
 
 1. **Open a private Google Sheet:**
    - **New setup:** Have the user open **https://sheets.new** (instant blank
