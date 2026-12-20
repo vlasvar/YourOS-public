@@ -16,4 +16,5 @@ __pycache__/
 *.pem
 *.key
 *.gs
+!apps-script/Code.gs
 workbook.json
